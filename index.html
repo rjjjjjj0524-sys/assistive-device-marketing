@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="國內外輔具、長照與智慧醫療展覽公告">
+  <title>照護與智慧醫療展覽公告網</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, "Noto Sans TC", sans-serif; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <header class="bg-gradient-to-r from-slate-950 to-teal-900 px-5 py-8 text-white">
+    <nav class="mx-auto flex max-w-6xl flex-wrap justify-between gap-4">
+      <a href="#" class="font-bold">CARE EXPO｜展覽資訊站</a>
+      <div class="flex gap-4 text-sm">
+        <a href="#expos">展覽總表</a>
+        <a href="#notes">資料說明</a>
+        <a href="#how">使用說明</a>
+      </div>
+    </nav>
+    <div class="mx-auto max-w-6xl py-12">
+      <p class="text-sm text-teal-200">國內外展覽資訊</p>
+      <h1 class="mt-3 text-3xl font-extrabold sm:text-5xl">
+        輔具・長照・遠距與<br class="hidden sm:block">智慧醫療展覽公告網
+      </h1>
+      <p class="mt-4 max-w-2xl text-slate-300">
+        專注整理照護與醫療科技展覽，展期及入場資訊請以主辦單位公告為準。
+      </p>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-5 py-8">
+    <section class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" aria-label="展覽統計">
+      <div class="rounded-xl bg-white p-4 shadow-sm">即將舉行 <b id="kUpcoming">—</b> 檔</div>
+      <div class="rounded-xl bg-white p-4 shadow-sm">國內展覽 <b id="kDomestic">—</b> 檔</div>
+      <div class="rounded-xl bg-white p-4 shadow-sm">國外展覽 <b id="kInternational">—</b> 檔</div>
+      <div class="rounded-xl bg-white p-4 shadow-sm">日期待公布 <b id="kTba">—</b> 檔</div>
+      <div class="col-span-2 rounded-xl bg-white p-4 shadow-sm sm:col-span-1">
+        資料版本 <b id="updated">初始資料</b>
+      </div>
+    </section>
+
+    <section id="expos" class="mt-10 scroll-mt-5">
+      <h2 class="text-2xl font-extrabold">展覽總表</h2>
+
+      <div class="my-4 flex flex-wrap gap-2">
+        <button class="region rounded-full bg-teal-700 px-4 py-2 text-sm font-bold text-white" data-region="all">全部展覽</button>
+        <button class="region rounded-full bg-white px-4 py-2 text-sm" data-region="domestic">國內展覽（台灣）</button>
+        <button class="region rounded-full bg-white px-4 py-2 text-sm" data-region="international">國外展覽（國際）</button>
+      </div>
+
+      <div class="grid gap-3 rounded-xl bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
+        <label class="text-sm">關鍵字
+          <input id="search" class="mt-1 w-full rounded border p-2" placeholder="展覽、主辦單位、城市或展館">
+        </label>
+        <label class="text-sm">月份
+          <select id="month" class="mt-1 w-full rounded border p-2">
+            <option value="">全部月份</option>
+          </select>
+        </label>
+        <label class="text-sm">國家／地區
+          <select id="country" class="mt-1 w-full rounded border p-2">
+            <option value="">全部地區</option>
+          </select>
+        </label>
+        <label class="text-sm">狀態
+          <select id="status" class="mt-1 w-full rounded border p-2">
+            <option value="active">進行中及即將舉行</option>
+            <option value="日期待公布">日期待公布</option>
+            <option value="已結束">已結束</option>
+            <option value="all">全部狀態</option>
+          </select>
+        </label>
+        <fieldset class="sm:col-span-2 lg:col-span-3">
+          <legend class="mb-2 text-sm font-semibold">領域（可複選）</legend>
+          <div id="tagFilters" class="flex flex-wrap gap-3"></div>
+        </fieldset>
+        <button id="clear" class="self-end rounded px-3 py-2 text-sm font-semibold text-teal-800 hover:bg-teal-50">
+          清除所有篩選
+        </button>
+      </div>
+
+      <p id="count" class="my-4 text-sm text-slate-500" aria-live="polite"></p>
+      <div id="list" class="grid gap-4"></div>
+      <p id="empty" hidden class="rounded-xl bg-white p-8 text-center text-slate-500">沒有符合條件的展覽。</p>
+    </section>
+
+    <section id="notes" class="mt-10 rounded-xl bg-slate-900 p-6 text-white">
+      <h2 class="text-xl font-bold">資料與查證說明</h2>
+      <p class="mt-3 text-sm leading-7 text-slate-300">
+        「官方確認」代表種子資料列有主辦單位公告來源；「待公布」表示此頁沒有可確認的展期。
+        本單檔版本不會自動抓取或更新網頁，請點開官方網站核對最新資訊。
+        展期、地點、開放時間及入場方式可能變動，實際資訊以主辦單位最新公告為準。
+      </p>
+    </section>
+
+    <section id="how" class="mt-6 rounded-xl bg-white p-6">
+      <h2 class="text-xl font-bold">使用說明</h2>
+      <p class="mt-2 text-sm leading-7 text-slate-600">
+        使用地區頁籤及篩選條件尋找展覽。點「詳細資訊」查看場地與官方來源；
+        有確切日期的展覽可按「加入 Google 日曆」。
+      </p>
+    </section>
+  </main>
+
+  <footer class="mt-8 bg-white p-5 text-center text-xs text-slate-500">
+    照護與智慧醫療展覽公告網｜資訊僅供參考，請以主辦單位公告為準
+  </footer>
+
+<script>
+const expos = [
+  {
+    name: "ATLife 臺灣輔具暨長期照護大展 2026", year: 2026,
+    country: "台灣", city: "台北市", venue: "台北南港展覽館1館",
+    address: "台北市南港區經貿二路1號",
+    start: "2026-05-14", end: "2026-05-17",
+    organizer: "展昭國際企業股份有限公司", tags: ["輔具", "長期照護"],
+    domestic: true, verify: "官方確認",
+    url: "https://www.chanchao.com.tw/ATLife/"
+  },
+  {
+    name: "ATLife 臺灣輔具暨長期照護大展 2027", year: 2027,
+    country: "台灣", city: "台北市", venue: "台北南港展覽館1館",
+    address: "台北市南港區經貿二路1號",
+    start: "2027-05-13", end: "2027-05-16",
+    organizer: "展昭國際企業股份有限公司", tags: ["輔具", "長期照護"],
+    domestic: true, verify: "官方確認",
+    url: "https://www.chanchao.com.tw/ATLife/en/visitor.asp"
+  },
+  {
+    name: "Medical Taiwan 台灣國際醫療暨健康照護展 2026", year: 2026,
+    country: "台灣", city: "台北市", venue: "台北南港展覽館1館",
+    address: "台北市南港區經貿二路1號",
+    start: "2026-06-25", end: "2026-06-27",
+    organizer: "外貿協會（TAITRA）", tags: ["長期照護", "遠距醫療", "智慧醫療"],
+    domestic: true, verify: "官方確認",
+    url: "https://www.medicaltaiwan.com.tw/en/index.html"
+  },
+  {
+    name: "Medical Taiwan 台灣國際醫療暨健康照護展 2027", year: 2027,
+    country: "台灣", city: "台北市", venue: "台北南港展覽館1館",
+    address: "台北市南港區經貿二路1號",
+    start: "2027-07-08", end: "2027-07-10",
+    organizer: "外貿協會（TAITRA）", tags: ["長期照護", "遠距醫療", "智慧醫療"],
+    domestic: true, verify: "官方確認",
+    url: "https://www.medicaltaiwan.com.tw/en/index.html"
+  },
+  {
+    name: "台北國際照顧博覽會 2027", year: 2027,
+    country: "台灣", city: "台北市", venue: "台北南港展覽館1館",
+    address: "台北市南港區經貿二路1號",
+    start: "2027-09-30", end: "2027-10-02",
+    organizer: "主辦單位資訊請見官方網站", tags: ["長期照護", "智慧醫療"],
+    domestic: true, verify: "官方確認",
+    url: "https://caresexpo.com/en-us"
+  },
+  {
+    name: "H.C.R. 國際福祉機器展 2026", year: 2026,
+    country: "日本", city: "東京", venue: "Tokyo Big Sight",
+    address: "3-11-1 Ariake, Koto-ku, Tokyo, Japan",
+    start: "", end: "", organizer: "H.C.R.",
+    tags: ["輔具", "長期照護"], domestic: false, verify: "待公布",
+    url: "https://www.hcr.or.jp/english"
+  },
+  {
+    name: "H.C.R. 國際福祉機器展 2027", year: 2027,
+    country: "日本", city: "東京", venue: "Tokyo Big Sight",
+    address: "3-11-1 Ariake, Koto-ku, Tokyo, Japan",
+    start: "", end: "", organizer: "H.C.R.",
+    tags: ["輔具", "長期照護"], domestic: false, verify: "待公布",
+    url: "https://www.hcr.or.jp/english"
+  },
+  {
+    name: "REHACARE International 2026", year: 2026,
+    country: "德國", city: "杜塞道夫", venue: "Messe Düsseldorf",
+    address: "Stockumer Kirchstraße 61, Düsseldorf, Germany",
+    start: "", end: "", organizer: "Messe Düsseldorf",
+    tags: ["輔具", "長期照護"], domestic: false, verify: "待公布",
+    url: "https://www.rehacare.com/"
+  },
+  {
+    name: "REHACARE International 2027", year: 2027,
+    country: "德國", city: "杜塞道夫", venue: "Messe Düsseldorf",
+    address: "Stockumer Kirchstraße 61, Düsseldorf, Germany",
+    start: "", end: "", organizer: "Messe Düsseldorf",
+    tags: ["輔具", "長期照護"], domestic: false, verify: "待公布",
+    url: "https://www.rehacare.com/"
+  },
+  {
+    name: "MEDICA 2026", year: 2026,
+    country: "德國", city: "杜塞道夫", venue: "Messe Düsseldorf",
+    address: "Stockumer Kirchstraße 61, Düsseldorf, Germany",
+    start: "", end: "", organizer: "Messe Düsseldorf",
+    tags: ["智慧醫療", "遠距醫療"], domestic: false, verify: "待公布",
+    url: "https://www.medica-tradefair.com/"
+  },
+  {
+    name: "MEDICA 2027", year: 2027,
+    country: "德國", city: "杜塞道夫", venue: "Messe Düsseldorf",
+    address: "Stockumer Kirchstraße 61, Düsseldorf, Germany",
+    start: "", end: "", organizer: "Messe Düsseldorf",
+    tags: ["智慧醫療", "遠距醫療"], domestic: false, verify: "待公布",
+    url: "https://www.medica-tradefair.com/"
+  },
+  {
+    name: "HIMSS Global Health Conference & Exhibition 2027", year: 2027,
+    country: "美國", city: "待公布", venue: "待公布",
+    address: "待公布", start: "", end: "", organizer: "HIMSS",
+    tags: ["智慧醫療", "遠距醫療"], domestic: false, verify: "待公布",
+    url: "https://www.himss.org/global-conference"
+  }
+];
+
+const fields = ["輔具", "長期照護", "遠距醫療", "智慧醫療"];
+let region = "all";
+const selectedTags = new Set();
+const $ = id => document.getElementById(id);
+
+function statusOf(e) {
+  if (!e.start || !e.end) return "日期待公布";
+  const today = new Date();
+  const start = new Date(e.start + "T00:00:00");
+  const end = new Date(e.end + "T23:59:59");
+  if (today > end) return "已結束";
+  if (today >= start) return "進行中";
+  return "即將舉行";
+}
+
+function addOptions() {
+  [...new Set(expos.map(e => e.country))].sort().forEach(country =>
+    $("country").add(new Option(country, country))
+  );
+  [...new Set(expos.filter(e => e.start).map(e => e.start.slice(5, 7)))].sort()
+    .forEach(month => $("month").add(new Option(Number(month) + "月", month)));
+
+  fields.forEach(tag => {
+    const label = document.createElement("label");
+    label.className = "mr-3 inline-flex items-center gap-1 text-sm";
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.value = tag;
+    input.addEventListener("change", () => {
+      input.checked ? selectedTags.add(tag) : selectedTags.delete(tag);
+      render();
+    });
+    label.append(input, document.createTextNode(tag));
+    $("tagFilters").append(label);
+  });
+}
+
+function calendarUrl(e) {
+  if (!e.start || !e.end) return "";
+  const end = new Date(e.end + "T00:00:00Z");
+  end.setUTCDate(end.getUTCDate() + 1);
+  const fmt = date => date.toISOString().slice(0, 10).replaceAll("-", "");
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: e.name,
+    dates: `${e.start.replaceAll("-", "")}/${fmt(end)}`,
+    location: [e.venue, e.city, e.country].join(", "),
+    details: `官方網站：${e.url}`
+  });
+  return "https://calendar.google.com/calendar/render?" + params;
+}
+
+function makeCard(e) {
+  const status = statusOf(e);
+  const article = document.createElement("article");
+  article.className = "rounded-xl border border-slate-200 bg-white p-5 shadow-sm";
+
+  const title = document.createElement("h3");
+  title.className = "text-lg font-bold";
+  title.textContent = e.name;
+
+  const meta = document.createElement("p");
+  meta.className = "mt-2 text-sm leading-6 text-slate-600";
+  meta.textContent = [
+    e.start && e.end ? `${e.start} – ${e.end}` : "日期待公布",
+    e.organizer, e.country, e.city, e.venue, status, e.verify
+  ].filter(Boolean).join("　｜　");
+
+  const tags = document.createElement("p");
+  tags.className = "my-2 text-sm text-teal-800";
+  tags.textContent = e.tags.join("・");
+
+  const details = document.createElement("details");
+  details.className = "mt-3";
+  const summary = document.createElement("summary");
+  summary.className = "cursor-pointer font-semibold text-teal-800";
+  summary.textContent = "詳細資訊";
+  const panel = document.createElement("div");
+  panel.className = "mt-3 space-y-2 text-sm text-slate-600";
+
+  [["完整展館地址", e.address], ["開放時間", "請查閱主辦單位公告"],
+   ["入場方式", "請查閱主辦單位公告"]].forEach(([label, value]) => {
+    const p = document.createElement("p");
+    p.textContent = `${label}：${value}`;
+    panel.append(p);
+  });
+
+  const link = document.createElement("a");
+  link.href = e.url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.className = "inline-block text-teal-700 underline";
+  link.textContent = "官方網站／資料來源 ↗";
+  panel.append(link);
+  details.append(summary, panel);
+  article.append(title, meta, tags, details);
+
+  const calendar = calendarUrl(e);
+  if (calendar) {
+    const a = document.createElement("a");
+    a.href = calendar;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.className = "mt-4 inline-block rounded bg-teal-700 px-3 py-2 text-sm font-semibold text-white";
+    a.textContent = "加入 Google 日曆";
+    article.append(a);
+  }
+  return article;
+}
+
+function render() {
+  const query = $("search").value.trim().toLocaleLowerCase();
+  const month = $("month").value;
+  const country = $("country").value;
+  const wantedStatus = $("status").value;
+
+  const shown = expos.filter(e => {
+    const status = statusOf(e);
+    const searchable = [e.name, e.organizer, e.city, e.venue, e.country].join(" ").toLocaleLowerCase();
+    if (region === "domestic" && !e.domestic) return false;
+    if (region === "international" && e.domestic) return false;
+    if (query && !searchable.includes(query)) return false;
+    if (month && (!e.start || e.start.slice(5, 7) !== month)) return false;
+    if (country && e.country !== country) return false;
+    if ([...selectedTags].some(tag => !e.tags.includes(tag))) return false;
+    if (wantedStatus === "active" && !["進行中", "即將舉行"].includes(status)) return false;
+    if (!["active", "all"].includes(wantedStatus) && status !== wantedStatus) return false;
+    return true;
+  });
+
+  $("list").replaceChildren(...shown.map(makeCard));
+  $("count").textContent = `顯示 ${shown.length} 檔展覽`;
+  $("empty").hidden = shown.length > 0;
+}
+
+function init() {
+  $("kUpcoming").textContent = expos.filter(e => statusOf(e) === "即將舉行").length;
+  $("kDomestic").textContent = expos.filter(e => e.domestic).length;
+  $("kInternational").textContent = expos.filter(e => !e.domestic).length;
+  $("kTba").textContent = expos.filter(e => statusOf(e) === "日期待公布").length;
+  addOptions();
+
+  document.querySelectorAll(".region").forEach(button => {
+    button.addEventListener("click", () => {
+      region = button.dataset.region;
+      document.querySelectorAll(".region").forEach(b => {
+        b.classList.toggle("bg-teal-700", b === button);
+        b.classList.toggle("text-white", b === button);
+        b.classList.toggle("bg-white", b !== button);
+      });
+      render();
+    });
+  });
+
+  ["search", "month", "country", "status"].forEach(id =>
+    $(id).addEventListener(id === "search" ? "input" : "change", render)
+  );
+
+  $("clear").addEventListener("click", () => {
+    $("search").value = "";
+    $("month").value = "";
+    $("country").value = "";
+    $("status").value = "active";
+    selectedTags.clear();
+    $("tagFilters").querySelectorAll("input").forEach(input => input.checked = false);
+    document.querySelector('[data-region="all"]').click();
+  });
+
+  render();
+}
+init();
+</script>
+</body>
+</html>
