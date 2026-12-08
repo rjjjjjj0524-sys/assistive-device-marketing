@@ -1,9 +1,0 @@
-assistive-device-marketing/
-├── index.html                 # 網頁、樣式、前端程式
-├── data/
-│   └── expos.json             # 網站讀取的展覽資料
-├── scripts/
-│   └── update_expos.py        # 定期檢查及更新資料
-└── .github/
-    └── workflows/
-        └── update-expos.yml   # 設定 GitHub Actions 排程
