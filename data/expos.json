@@ -3,8 +3,8 @@
     "start": "2026-09-01",
     "end": "2027-09-30"
   },
-  "updated": "種子資料",
-  "lastChecked": "尚未執行自動檢查",
+  "updated": "2026-12-08",
+  "lastChecked": "2026-12-08",
   "events": [
     {
       "name": "Medical Fair Asia 2026",
@@ -14,8 +14,8 @@
       "address": "",
       "organizer": "Messe Düsseldorf Asia",
       "monthHint": "2026-09",
-      "start": "",
-      "end": "",
+      "start": "2026-09-09",
+      "end": "2026-09-11",
       "domestic": false,
       "tags": ["智慧醫療", "醫療器材"],
       "url": "https://www.medicalfair-asia.com/"
@@ -28,11 +28,11 @@
       "address": "",
       "organizer": "Messe Düsseldorf",
       "monthHint": "2026-09",
-      "start": "",
-      "end": "",
+      "start": "2026-09-23",
+      "end": "2026-09-26",
       "domestic": false,
       "tags": ["輔具", "復健", "長期照護"],
-      "url": "https://www.rehacare.com/"
+      "url": "https://www.rehacare.com/en/visit"
     },
     {
       "name": "Medical Fair Thailand 2027",
@@ -47,6 +47,20 @@
       "domestic": false,
       "tags": ["智慧醫療", "醫療器材"],
       "url": "https://www.medicalfair-thailand.com/"
+    },
+    {
+      "name": "REHACARE Asia 2027",
+      "country": "泰國",
+      "city": "曼谷",
+      "venue": "BITEC",
+      "address": "",
+      "organizer": "Messe Düsseldorf Asia",
+      "monthHint": "2027-09",
+      "start": "2027-09-08",
+      "end": "2027-09-10",
+      "domestic": false,
+      "tags": ["輔具", "復健", "長期照護"],
+      "url": "https://www.rehacare-asia.com/"
     },
     {
       "name": "台北國際照顧博覽會 2027",
@@ -70,11 +84,11 @@
       "address": "",
       "organizer": "IFAS",
       "monthHint": "2026-10",
-      "start": "",
-      "end": "",
+      "start": "2026-10-20",
+      "end": "2026-10-22",
       "domestic": false,
       "tags": ["智慧醫療", "醫療器材"],
-      "url": "https://www.ifas-messe.ch/"
+      "url": "https://www.ifas-expo.ch/de/ueber-die-ifas"
     },
     {
       "name": "H.C.R. 國際福祉機器展 2026",
@@ -98,8 +112,8 @@
       "address": "",
       "organizer": "Messe Düsseldorf",
       "monthHint": "2026-11",
-      "start": "",
-      "end": "",
+      "start": "2026-11-16",
+      "end": "2026-11-19",
       "domestic": false,
       "tags": ["智慧醫療", "醫療器材"],
       "url": "https://www.medica-tradefair.com/"
@@ -126,25 +140,25 @@
       "address": "",
       "organizer": "台灣醫療科技展主辦單位",
       "monthHint": "2026-12",
-      "start": "",
-      "end": "",
+      "start": "2026-12-03",
+      "end": "2026-12-06",
       "domestic": true,
       "tags": ["智慧醫療", "遠距醫療", "醫療器材"],
       "url": "https://expo.taiwan-healthcare.org/en/"
     },
     {
-      "name": "Russian Health Care Week",
+      "name": "Russian Health Care Week 2026",
       "country": "俄羅斯",
       "city": "莫斯科",
       "venue": "Crocus Expo",
       "address": "",
       "organizer": "Russian Health Care Week",
       "monthHint": "2026-12",
-      "start": "",
-      "end": "",
+      "start": "2026-12-07",
+      "end": "2026-12-10",
       "domestic": false,
       "tags": ["智慧醫療", "醫療器材"],
-      "url": "https://www.rushealthcare.com/"
+      "url": "https://www.zdravo-expo.ru/en/"
     },
     {
       "name": "WHX Dubai 2027",
@@ -266,8 +280,8 @@
       "address": "台北市南港區經貿二路1號",
       "organizer": "展昭國際企業股份有限公司",
       "monthHint": "2027-05",
-      "start": "",
-      "end": "",
+      "start": "2027-05-13",
+      "end": "2027-05-16",
       "domestic": true,
       "tags": ["輔具", "長期照護"],
       "url": "https://www.chanchao.com.tw/ATLife/en/"
