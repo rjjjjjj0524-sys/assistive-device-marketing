@@ -7,34 +7,203 @@
   <meta name="theme-color" content="#24104f">
   <title>CARE/SCAPE｜照護與醫療展覽情報局</title>
   <style>
-    :root{--ink:#24104f;--purple:#7038d0;--coral:#ff765f;--lime:#d8f36a;--cyan:#55d9e8;--paper:#fffaf4;--muted:#716b7d;--line:#eee7dc;font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
-    *{box-sizing:border-box}body{margin:0;background:var(--paper)}a{color:inherit}button,input,select{font:inherit}[hidden]{display:none!important}.wrap{width:min(1180px,calc(100% - 32px));margin:auto}
-    .hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(circle at 85% 20%,#a98aff66,transparent 28%),radial-gradient(circle at 68% 100%,#55d9e844,transparent 30%),var(--ink)}.hero-inner{padding:22px 0 34px}.nav{display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:900}.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:15px;background:var(--lime);color:var(--ink);font-size:23px}.navlinks{display:flex;gap:20px;font-size:13px}.navlinks a{color:#ffffffc9;text-decoration:none}.navlinks a:hover{color:var(--lime)}
-    .hero-content{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:35px;padding:58px 0 40px}.eyebrow{color:var(--lime);font-size:12px;font-weight:900;letter-spacing:.18em}h1{margin:16px 0;font-size:clamp(38px,6vw,70px);letter-spacing:-.055em;line-height:1.12}h1 em{color:#ff987f;font-style:normal}.intro{max-width:620px;color:#ffffffbd;line-height:1.9}.cta{display:inline-block;margin-top:12px;padding:12px 20px;border-radius:99px;background:var(--lime);color:var(--ink);font-weight:900;text-decoration:none}.cta:hover{background:#fff}
-    .tiles{display:grid;grid-template-columns:1fr 1fr;gap:11px;transform:rotate(2deg)}.tile{display:flex;min-height:120px;flex-direction:column;justify-content:space-between;padding:17px;border-radius:24px;color:var(--ink)}.tile:nth-child(1){background:var(--coral)}.tile:nth-child(2){margin-top:20px;background:var(--lime)}.tile:nth-child(3){margin-top:-20px;background:var(--cyan)}.tile:nth-child(4){background:#a98aff}.tile small{font-size:10px;font-weight:900;letter-spacing:.1em}.tile b{font-size:21px}.hero-note{border-top:1px solid #ffffff25;padding-top:15px;color:#ffffff9c;font-size:12px}.hero-note strong{color:var(--lime)}
-    main{padding:30px 0 60px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{min-height:112px;padding:17px;border-radius:22px;color:var(--ink)}.stat:nth-child(1){background:var(--coral)}.stat:nth-child(2){background:var(--lime)}.stat:nth-child(3){background:var(--cyan)}.stat:nth-child(4){background:#a98aff}.stat small{font-weight:900;letter-spacing:.1em}.stat b{display:block;margin:7px 0 2px;font-size:30px}
-    .heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:48px 0 18px}.heading h2{margin:6px 0;font-size:clamp(27px,4vw,40px);letter-spacing:-.05em}.heading p{margin:0;color:var(--muted);font-size:13px}.count{flex:0 0 auto;padding:9px 13px;border-radius:99px;background:#fff;color:var(--purple);font-size:12px;font-weight:900}
-    .regions{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 13px}.region{padding:9px 15px;border:1px solid var(--line);border-radius:99px;background:#fff;color:#625b6d;cursor:pointer;font-size:12px;font-weight:800}.region.active{border-color:var(--ink);background:var(--ink);color:#fff}.filters{padding:19px;border:1px solid var(--line);border-radius:23px;background:#fff}.filtergrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.filterlabel{color:var(--ink);font-size:12px;font-weight:900}.control{display:block;width:100%;margin-top:7px;padding:11px;border:1px solid #e6e1ea;border-radius:11px;background:var(--paper);color:var(--ink);font-size:13px}.control:focus{outline:3px solid #7038d033;border-color:var(--purple)}
-    .tagrow{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:15px;padding-top:14px;border-top:1px solid #f0edf3}.tagcheck{display:inline-flex;align-items:center;gap:5px;color:#625b6d;font-size:12px}.clear{margin-left:auto;padding:7px 10px;border:0;border-radius:99px;background:transparent;color:var(--purple);cursor:pointer;font-size:12px;font-weight:900}.clear:hover{background:#f4efff}
-    .list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}.card{position:relative;overflow:hidden;padding:20px;border:1px solid var(--line);border-radius:23px;background:#fff;box-shadow:0 8px 26px #3720620a;transition:transform .18s ease,box-shadow .18s ease}.card:hover{transform:translateY(-3px);box-shadow:0 17px 38px #37206217}.stripe{position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--coral),#a98aff,var(--cyan))}.cardtop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-top:3px}.card h3{margin:0;font-size:17px;line-height:1.5}.verify{flex:0 0 auto;padding:5px 8px;border-radius:99px;background:#eef9c9;color:#46560c;font-size:10px;font-weight:900}.verify.pending{background:#f1eaff;color:var(--purple)}.meta{margin:11px 0 0;color:var(--muted);font-size:12px;line-height:1.8}.status{display:inline-block;margin-top:10px;padding:5px 9px;border-radius:99px;background:#e5faff;color:#167384;font-size:11px;font-weight:900}.status.ended{background:#f0edf2;color:#6f6878}.status.active{background:#e4f8e9;color:#287044}.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tag{padding:5px 8px;border-radius:8px;background:#f5efff;color:var(--purple);font-size:10px;font-weight:900}details{margin-top:13px;padding-top:12px;border-top:1px solid #f1eef3}summary{color:var(--purple);cursor:pointer;font-size:12px;font-weight:900}.detailbody{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}.detail{padding:9px;border-radius:11px;background:var(--paper)}.detail small{display:block;color:#928a9c;font-size:10px;font-weight:800}.detail span{display:block;margin-top:4px;color:#494252;font-size:12px;overflow-wrap:anywhere}.source{align-self:center;color:var(--purple);font-size:12px;font-weight:900}.calendar{display:inline-block;margin-top:12px;padding:8px 12px;border-radius:99px;background:var(--ink);color:#fff;font-size:11px;font-weight:900;text-decoration:none}.calendar:hover{background:var(--purple)}
-    .message{margin-top:18px;padding:20px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--muted);line-height:1.8}.info{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;margin-top:48px;padding:25px;border-radius:26px;background:var(--ink);color:#fff}.info h2{margin:7px 0}.info p{color:#ffffffae;font-size:13px;line-height:1.8}.infoitems{display:grid;grid-template-columns:1fr 1fr;gap:9px}.infobox{padding:13px;border-radius:15px;background:#ffffff12}.infobox b{display:block;margin:5px 0}.infobox span{color:#ffffffae;font-size:12px;line-height:1.7}.wide{grid-column:1/-1}footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:11px}.foot{display:flex;justify-content:space-between;gap:10px;padding:18px 0}
-    @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.filtergrid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:600px){.nav{align-items:flex-start;flex-direction:column}.navlinks{gap:13px}.hero-content{grid-template-columns:1fr;padding:40px 0 30px}.tiles{max-width:380px}.tile{min-height:105px}.tile b{font-size:18px}.list{grid-template-columns:1fr}.filtergrid{grid-template-columns:1fr}.heading{align-items:flex-start;flex-direction:column}.info{grid-template-columns:1fr;padding:20px}.foot{flex-direction:column}.detailbody{grid-template-columns:1fr}.wide{grid-column:auto}.clear{margin-left:0}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+    :root {
+      --ink: #24104f;
+      --purple: #7038d0;
+      --coral: #ff765f;
+      --lime: #d8f36a;
+      --cyan: #55d9e8;
+      --paper: #fffaf4;
+      --muted: #716b7d;
+      --line: #eee7dc;
+      font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); }
+    button, input, select { font: inherit; }
+    a { color: inherit; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: auto; }
+
+    .hero {
+      color: white;
+      background:
+        radial-gradient(circle at 85% 20%, #a98aff66, transparent 28%),
+        radial-gradient(circle at 68% 100%, #55d9e844, transparent 30%),
+        var(--ink);
+    }
+    .hero-inner { padding: 22px 0 34px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: white; text-decoration: none; font-weight: 900; }
+    .brand-mark {
+      display: grid; place-items: center; width: 42px; height: 42px;
+      border-radius: 15px; background: var(--lime); color: var(--ink); font-size: 23px;
+    }
+    .nav-links { display: flex; gap: 20px; font-size: 13px; }
+    .nav-links a { color: #ffffffc9; text-decoration: none; }
+    .nav-links a:hover { color: var(--lime); }
+    .hero-content {
+      display: grid; grid-template-columns: 1.15fr .85fr; align-items: center;
+      gap: 35px; padding: 55px 0 38px;
+    }
+    .eyebrow { color: var(--lime); font-size: 12px; font-weight: 900; letter-spacing: .18em; }
+    h1 { margin: 16px 0; font-size: clamp(38px, 6vw, 68px); letter-spacing: -.055em; line-height: 1.12; }
+    h1 em { color: #ff987f; font-style: normal; }
+    .intro { max-width: 650px; color: #ffffffbd; line-height: 1.9; }
+    .cta {
+      display: inline-block; margin-top: 12px; padding: 12px 20px;
+      border-radius: 99px; background: var(--lime); color: var(--ink);
+      font-weight: 900; text-decoration: none;
+    }
+    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; transform: rotate(2deg); }
+    .tile {
+      display: flex; min-height: 115px; flex-direction: column; justify-content: space-between;
+      padding: 16px; border-radius: 23px; color: var(--ink);
+    }
+    .tile:nth-child(1) { background: var(--coral); }
+    .tile:nth-child(2) { margin-top: 18px; background: var(--lime); }
+    .tile:nth-child(3) { margin-top: -18px; background: var(--cyan); }
+    .tile:nth-child(4) { background: #a98aff; }
+    .tile small { font-size: 10px; font-weight: 900; letter-spacing: .1em; }
+    .tile b { font-size: 20px; }
+    .hero-note { border-top: 1px solid #ffffff25; padding-top: 15px; color: #ffffff9c; font-size: 12px; }
+    .hero-note strong { color: var(--lime); }
+
+    main { padding: 30px 0 55px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .stat { min-height: 108px; padding: 16px; border-radius: 21px; color: var(--ink); }
+    .stat:nth-child(1) { background: var(--coral); }
+    .stat:nth-child(2) { background: var(--lime); }
+    .stat:nth-child(3) { background: var(--cyan); }
+    .stat:nth-child(4) { background: #a98aff; }
+    .stat small { font-weight: 900; letter-spacing: .1em; }
+    .stat b { display: block; margin: 7px 0 2px; font-size: 30px; }
+
+    .heading {
+      display: flex; align-items: end; justify-content: space-between;
+      gap: 15px; margin: 45px 0 18px;
+    }
+    .heading h2 { margin: 6px 0; font-size: clamp(27px, 4vw, 40px); letter-spacing: -.05em; }
+    .heading p { margin: 0; color: var(--muted); font-size: 13px; }
+    .count { padding: 9px 13px; border-radius: 99px; background: white; color: var(--purple); font-size: 12px; font-weight: 900; }
+
+    .regions { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 13px; }
+    .region {
+      padding: 9px 15px; border: 1px solid var(--line); border-radius: 99px;
+      background: white; color: #625b6d; cursor: pointer; font-size: 12px; font-weight: 800;
+    }
+    .region.active { border-color: var(--ink); background: var(--ink); color: white; }
+    .filters { padding: 18px; border: 1px solid var(--line); border-radius: 22px; background: white; }
+    .filter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .filter-label { display: block; font-size: 12px; font-weight: 900; }
+    .control {
+      display: block; width: 100%; margin-top: 7px; padding: 11px;
+      border: 1px solid #e6e1ea; border-radius: 11px;
+      background: var(--paper); color: var(--ink); font-size: 13px;
+    }
+    .control:focus { outline: 3px solid #7038d033; border-color: var(--purple); }
+    .tag-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
+      margin-top: 14px; padding-top: 13px; border-top: 1px solid #f0edf3;
+    }
+    .tag-option { display: inline-flex; align-items: center; gap: 5px; color: #625b6d; font-size: 12px; }
+    .clear {
+      margin-left: auto; padding: 7px 10px; border: 0; border-radius: 99px;
+      background: transparent; color: var(--purple); cursor: pointer; font-size: 12px; font-weight: 900;
+    }
+    .clear:hover { background: #f4efff; }
+
+    .event-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+    .event-card {
+      position: relative; overflow: hidden; padding: 20px;
+      border: 1px solid var(--line); border-radius: 22px; background: white;
+      box-shadow: 0 8px 26px #3720620a;
+    }
+    .stripe { position: absolute; inset: 0 0 auto; height: 5px; background: linear-gradient(90deg, var(--coral), #a98aff, var(--cyan)); }
+    .card-top { display: flex; align-items: start; justify-content: space-between; gap: 10px; padding-top: 3px; }
+    .event-card h3 { margin: 0; font-size: 17px; line-height: 1.5; }
+    .verify { flex: 0 0 auto; padding: 5px 8px; border-radius: 99px; background: #eef9c9; color: #46560c; font-size: 10px; font-weight: 900; }
+    .verify.pending { background: #f1eaff; color: var(--purple); }
+    .event-meta { margin: 11px 0 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .status { display: inline-block; margin-top: 10px; padding: 5px 9px; border-radius: 99px; background: #fff1dc; color: #97510d; font-size: 11px; font-weight: 900; }
+    .status.ended { background: #f0edf2; color: #6f6878; }
+    .status.ongoing { background: #e4f8e9; color: #287044; }
+    .status.pending { background: #e5faff; color: #167384; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag { padding: 5px 8px; border-radius: 8px; background: #f5efff; color: var(--purple); font-size: 10px; font-weight: 900; }
+    details { margin-top: 13px; padding-top: 12px; border-top: 1px solid #f1eef3; }
+    summary { color: var(--purple); cursor: pointer; font-size: 12px; font-weight: 900; }
+    .details-body { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 11px; }
+    .detail { padding: 9px; border-radius: 11px; background: var(--paper); }
+    .detail small { display: block; color: #928a9c; font-size: 10px; font-weight: 800; }
+    .detail span { display: block; margin-top: 4px; color: #494252; font-size: 12px; overflow-wrap: anywhere; }
+    .source { align-self: center; color: var(--purple); font-size: 12px; font-weight: 900; }
+    .calendar {
+      display: inline-block; margin-top: 12px; padding: 8px 12px; border-radius: 99px;
+      background: var(--ink); color: white; font-size: 11px; font-weight: 900; text-decoration: none;
+    }
+    .empty, .notice {
+      margin-top: 18px; padding: 20px; border: 1px solid var(--line);
+      border-radius: 18px; background: white; color: var(--muted); line-height: 1.8;
+    }
+    .info {
+      display: grid; grid-template-columns: .8fr 1.2fr; gap: 18px;
+      margin-top: 45px; padding: 24px; border-radius: 25px; background: var(--ink); color: white;
+    }
+    .info h2 { margin: 7px 0; }
+    .info p { color: #ffffffae; font-size: 13px; line-height: 1.8; }
+    .info-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .info-box { padding: 13px; border-radius: 15px; background: #ffffff12; }
+    .info-box b { display: block; margin: 5px 0; }
+    .info-box span { color: #ffffffae; font-size: 12px; line-height: 1.7; }
+    .wide { grid-column: 1 / -1; }
+    footer { border-top: 1px solid var(--line); background: white; color: var(--muted); font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 10px; padding: 18px 0; }
+
+    @media (max-width: 800px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .filter-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      .hero-content { grid-template-columns: 1fr; padding: 40px 0 30px; }
+      .tiles { max-width: 380px; }
+      .tile { min-height: 100px; }
+      .tile b { font-size: 18px; }
+      .event-list { grid-template-columns: 1fr; }
+      .filter-grid { grid-template-columns: 1fr; }
+      .heading { align-items: flex-start; flex-direction: column; }
+      .info { grid-template-columns: 1fr; padding: 20px; }
+      .footer-inner { flex-direction: column; }
+      .details-body { grid-template-columns: 1fr; }
+      .clear { margin-left: 0; }
+    }
   </style>
 </head>
 <body>
   <header class="hero">
     <div class="wrap hero-inner">
       <nav class="nav" aria-label="主要導覽">
-        <a class="brand" href="#top"><span class="mark" aria-hidden="true">＋</span><span>CARE/SCAPE <span style="color:#ff987f">展覽情報局</span></span></a>
-        <div class="navlinks"><a href="#expos">找展覽</a><a href="#notes">資料說明</a><a href="#how">使用指南</a></div>
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">＋</span>
+          <span>CARE/SCAPE <span style="color:#ff987f">展覽情報局</span></span>
+        </a>
+        <div class="nav-links">
+          <a href="#expos">找展覽</a>
+          <a href="#notes">資料說明</a>
+        </div>
       </nav>
+
       <div id="top" class="hero-content">
         <div>
           <div class="eyebrow">CARE · ACCESS · INNOVATION</div>
           <h1>讓下一場<br><em>好照護</em>，有跡可循。</h1>
-          <p class="intro">探索台灣與世界各地的輔具、長照、復健及醫療科技展覽。日期已確認的展覽顯示正式展期；尚未公布的保留待定，不以參考月份假裝是確定日期。</p>
+          <p class="intro">
+            展示台灣與國際輔具、照護、復健及醫療科技展覽。
+            已確認的日期會顯示正式展期；已結束的活動依日期標示，不再顯示為待定。
+          </p>
           <a class="cta" href="#expos">開始探索　↘</a>
         </div>
         <div class="tiles" aria-hidden="true">
@@ -44,36 +213,49 @@
           <div class="tile"><small>04 / DISCOVER</small><b>世界<br>新視野</b></div>
         </div>
       </div>
-      <div class="hero-note"><strong>展覽公告 ONLY</strong>　日期以主辦單位公告為準　·　歷史展覽可用狀態篩選</div>
+
+      <div class="hero-note">
+        <strong>日期標示說明</strong>　日期只填入已查到的展期；未確認的活動仍標示待公布。
+      </div>
     </div>
   </header>
 
   <main class="wrap">
     <section class="stats" aria-label="展覽統計">
-      <article class="stat"><small>UPCOMING</small><b id="upcoming">—</b><span>進行中／即將舉行</span></article>
-      <article class="stat"><small>TAIWAN</small><b id="twCount">—</b><span>台灣展覽</span></article>
-      <article class="stat"><small>INTERNATIONAL</small><b id="intlCount">—</b><span>國際展覽</span></article>
-      <article class="stat"><small>DATE TBA</small><b id="tbaCount">—</b><span>日期待公布</span></article>
+      <article class="stat"><small>UPCOMING</small><b id="kUpcoming">—</b><span>進行中／即將舉行</span></article>
+      <article class="stat"><small>TAIWAN</small><b id="kTaiwan">—</b><span>台灣展覽</span></article>
+      <article class="stat"><small>INTERNATIONAL</small><b id="kInternational">—</b><span>國際展覽</span></article>
+      <article class="stat"><small>DATE TBA</small><b id="kTba">—</b><span>日期待公布</span></article>
     </section>
 
     <section id="expos">
       <div class="heading">
-        <div><div class="eyebrow" style="color:#7038d0">EXHIBITION GUIDE</div><h2>選一場，走進未來。</h2><p>已結束的展覽也會保留；日期及狀態依資料檔中的展期計算。</p></div>
-        <div id="count" class="count" aria-live="polite">讀取中…</div>
+        <div>
+          <div class="eyebrow" style="color:#7038d0">EXHIBITION GUIDE · 2026—2027</div>
+          <h2>選一場，走進未來。</h2>
+          <p>可選擇「已結束」查看過去展覽；日期待公布的資料不會用參考月份冒充展期。</p>
+        </div>
+        <div id="count" class="count" aria-live="polite"></div>
       </div>
 
       <div class="regions" role="group" aria-label="地區篩選">
         <button class="region active" type="button" data-region="all">全部地區</button>
-        <button class="region" type="button" data-region="tw">台灣</button>
-        <button class="region" type="button" data-region="intl">國際</button>
+        <button class="region" type="button" data-region="taiwan">台灣</button>
+        <button class="region" type="button" data-region="international">國際</button>
       </div>
 
       <div class="filters">
-        <div class="filtergrid">
-          <label class="filterlabel">關鍵字<input id="search" class="control" type="search" placeholder="展名、國家、城市或主辦單位"></label>
-          <label class="filterlabel">月份<select id="month" class="control"><option value="">全部月份</option></select></label>
-          <label class="filterlabel">國家／地區<select id="country" class="control"><option value="">全部地區</option></select></label>
-          <label class="filterlabel">展覽狀態
+        <div class="filter-grid">
+          <label class="filter-label">關鍵字
+            <input id="search" class="control" type="search" placeholder="展名、國家、城市或主辦單位">
+          </label>
+          <label class="filter-label">月份
+            <select id="month" class="control"><option value="">全部月份</option></select>
+          </label>
+          <label class="filter-label">國家／地區
+            <select id="country" class="control"><option value="">全部地區</option></select>
+          </label>
+          <label class="filter-label">展覽狀態
             <select id="status" class="control">
               <option value="all">全部狀態（含已結束）</option>
               <option value="即將舉行">即將舉行</option>
@@ -83,141 +265,472 @@
             </select>
           </label>
         </div>
-        <div class="tagrow"><strong>主題</strong><div id="tags" style="display:flex;gap:10px;flex-wrap:wrap"></div><button id="clear" class="clear" type="button">重設篩選 ↺</button></div>
+        <div class="tag-row">
+          <strong>主題</strong>
+          <div id="tagFilters" style="display:flex;gap:10px;flex-wrap:wrap"></div>
+          <button id="clear" class="clear" type="button">重設篩選 ↺</button>
+        </div>
       </div>
 
-      <div id="list" class="list" aria-live="polite"></div>
-      <p id="empty" class="message" hidden>沒有符合條件的展覽，請調整篩選條件。</p>
-      <p id="loadError" class="message" hidden></p>
+      <div id="list" class="event-list"></div>
+      <p id="empty" class="empty" hidden>沒有符合條件的展覽，請調整篩選條件。</p>
     </section>
 
     <section id="notes" class="info">
-      <div><div class="eyebrow" style="color:#55d9e8">ABOUT THE DATA</div><h2>資料更新與日期說明</h2><p>本頁讀取 data/expos.json。日期已確認的活動依 start 和 end 顯示展期；日期待公布的活動則顯示參考月份（若有），不會把參考月份當作正式日期。</p></div>
-      <div class="infoitems">
-        <div class="infobox"><b>已確認日期</b><span>依 start、end 自動判斷即將舉行、進行中或已結束。</span></div>
-        <div class="infobox"><b>日期待公布</b><span>來源尚無可確認日期時，保留待定狀態。</span></div>
-        <div class="infobox wide"><b>資料狀態</b><span id="dataStatus">載入 data/expos.json 中…</span></div>
+      <div>
+        <div class="eyebrow" style="color:#55d9e8">ABOUT THE DATA</div>
+        <h2>日期與更新說明</h2>
+        <p>
+          本單檔版本將展覽資料放在下方 JavaScript 的 events 陣列。
+          修改資料時，請填寫 YYYY-MM-DD 格式的 start 和 end。
+        </p>
+      </div>
+      <div class="info-boxes">
+        <div class="info-box">
+          <b>已結束展覽</b>
+          <span>只要 end 日期早於今天，網站就會自動標成「已結束」。</span>
+        </div>
+        <div class="info-box">
+          <b>自動更新</b>
+          <span>單一 index.html 不會自行執行排程；需另設 GitHub Actions 更新資料。</span>
+        </div>
+        <div class="info-box wide">
+          <b>資料狀態</b>
+          <span id="updated">載入中…</span>
+        </div>
       </div>
     </section>
 
-    <section id="how" class="message"><strong>自動更新提醒：</strong>此頁只負責讀取 JSON。要定期更新，GitHub Actions workflow 必須位於根目錄的 .github/workflows/update-expos.yml，更新程式必須位於 scripts/update_expos.py。</section>
+    <p class="notice">
+      出發前請再次查看展覽官方網站，確認最新日期、場館與入場資訊。
+      自動排程只能檢查已列出的活動，不能保證從每個官方網站讀取展期。
+    </p>
   </main>
 
-  <footer><div class="wrap foot"><strong style="color:#24104f">CARE/SCAPE — 展覽情報局</strong><span>資訊僅供參考，實際安排以主辦單位公告為準</span></div></footer>
+  <footer>
+    <div class="wrap footer-inner">
+      <strong style="color:#24104f">CARE/SCAPE — 展覽情報局</strong>
+      <span>資訊僅供參考，實際安排以主辦單位公告為準</span>
+    </div>
+  </footer>
 
   <script>
     "use strict";
-    const DATA_URL = "./data/expos.json";
+
+    /*
+      已列入有日期的活動：
+      - Medical Fair Asia 2026: 9/9–9/11
+      - REHACARE 2026: 9/23–9/26
+      - IFAS 2026: 10/20–10/22
+      - MEDICA 2026: 11/16–11/19
+      - Healthcare+ Expo Taiwan 2026: 12/3–12/6
+      - ATLife 2027: 5/13–5/16
+
+      日期可能調整，出發前請到官方網站再確認。
+      空白日期代表本頁沒有填入已確認的正式日期。
+    */
+    const events = [
+      {
+        name: "Medical Fair Asia 2026",
+        country: "新加坡",
+        city: "新加坡",
+        venue: "Marina Bay Sands",
+        organizer: "Messe Düsseldorf Asia",
+        start: "2026-09-09",
+        end: "2026-09-11",
+        domestic: false,
+        tags: ["智慧醫療", "醫療器材", "復健"],
+        url: "https://www.medicalfair-asia.com/"
+      },
+      {
+        name: "REHACARE International 2026",
+        country: "德國",
+        city: "杜塞道夫",
+        venue: "Messe Düsseldorf",
+        organizer: "Messe Düsseldorf",
+        start: "2026-09-23",
+        end: "2026-09-26",
+        domestic: false,
+        tags: ["輔具", "復健", "長期照護"],
+        url: "https://www.rehacare.com/en/visit"
+      },
+      {
+        name: "IFAS 2026",
+        country: "瑞士",
+        city: "蘇黎世",
+        venue: "Messe Zürich",
+        organizer: "IFAS",
+        start: "2026-10-20",
+        end: "2026-10-22",
+        domestic: false,
+        tags: ["智慧醫療", "醫療器材"],
+        url: "https://www.ifas-expo.ch/de/ueber-die-ifas"
+      },
+      {
+        name: "MEDICA 2026",
+        country: "德國",
+        city: "杜塞道夫",
+        venue: "Messe Düsseldorf",
+        organizer: "Messe Düsseldorf",
+        start: "2026-11-16",
+        end: "2026-11-19",
+        domestic: false,
+        tags: ["智慧醫療", "醫療器材"],
+        url: "https://www.medica-tradefair.com/"
+      },
+      {
+        name: "Healthcare+ Expo Taiwan 2026",
+        country: "台灣",
+        city: "台北市",
+        venue: "台北南港展覽館",
+        organizer: "Healthcare+ Expo Taiwan",
+        start: "2026-12-03",
+        end: "2026-12-06",
+        domestic: true,
+        tags: ["智慧醫療", "遠距醫療", "醫療器材"],
+        url: "https://expo.taiwan-healthcare.org/en/"
+      },
+      {
+        name: "Russian Health Care Week 2026",
+        country: "俄羅斯",
+        city: "莫斯科",
+        venue: "Crocus Expo",
+        organizer: "Russian Health Care Week",
+        start: "2026-12-07",
+        end: "2026-12-10",
+        domestic: false,
+        tags: ["智慧醫療", "醫療器材"],
+        url: "https://www.zdravo-expo.ru/en/"
+      },
+      {
+        name: "ATLife 臺灣輔具暨長期照護大展 2027",
+        country: "台灣",
+        city: "台北市",
+        venue: "台北南港展覽館1館",
+        organizer: "展昭國際企業股份有限公司",
+        start: "2027-05-13",
+        end: "2027-05-16",
+        domestic: true,
+        tags: ["輔具", "長期照護"],
+        url: "https://www.chanchao.com.tw/ATLife/en/"
+      },
+
+      /* 以下展覽保留在列表，但尚未填入已確認的日期 */
+      {
+        name: "Medical Fair Thailand",
+        country: "泰國",
+        city: "曼谷",
+        venue: "BITEC",
+        organizer: "Messe Düsseldorf Asia",
+        start: "",
+        end: "",
+        domestic: false,
+        tags: ["智慧醫療", "醫療器材"],
+        url: "https://www.medicalfair-thailand.com/"
+      },
+      {
+        name: "Care & Rehabilitation Expo China",
+        country: "中國",
+        city: "北京",
+        venue: "China National Convention Center",
+        organizer: "CR Expo",
+        start: "",
+        end: "",
+        domestic: false,
+        tags: ["輔具", "復健", "長期照護"],
+        url: "https://www.crexpo.cn/en"
+      },
+      {
+        name: "H.C.R. 國際福祉機器展",
+        country: "日本",
+        city: "東京",
+        venue: "Tokyo Big Sight",
+        organizer: "H.C.R.",
+        start: "",
+        end: "",
+        domestic: false,
+        tags: ["輔具", "復健", "長期照護"],
+        url: "https://www.hcr.or.jp/english"
+      },
+      {
+        name: "Gerontech and Innovation Expo cum Summit",
+        country: "香港",
+        city: "香港",
+        venue: "香港會議展覽中心",
+        organizer: "香港社會服務聯會",
+        start: "",
+        end: "",
+        domestic: false,
+        tags: ["輔具", "長期照護", "智慧醫療"],
+        url: "https://gies.hk/"
+      },
+      {
+        name: "台北國際照顧博覽會",
+        country: "台灣",
+        city: "台北市",
+        venue: "台北南港展覽館",
+        organizer: "台北國際照顧博覽會主辦單位",
+        start: "",
+        end: "",
+        domestic: true,
+        tags: ["長期照護", "智慧醫療"],
+        url: "https://caresexpo.com/en-us/"
+      },
+      {
+        name: "Taiwan Healthcare+ Expo",
+        country: "台灣",
+        city: "台北市",
+        venue: "台北南港展覽館",
+        organizer: "Healthcare+ Expo Taiwan",
+        start: "",
+        end: "",
+        domestic: true,
+        tags: ["智慧醫療", "遠距醫療"],
+        url: "https://expo.taiwan-healthcare.org/en/"
+      },
+      {
+        name: "K-Hospital Fair",
+        country: "韓國",
+        city: "首爾",
+        venue: "COEX",
+        organizer: "Korea E&Ex",
+        start: "",
+        end: "",
+        domestic: false,
+        tags: ["智慧醫療", "醫療器材"],
+        url: "https://en.khospital.org/"
+      },
+      {
+        name: "KIMES",
+        country: "韓國",
+        city: "首爾",
+        venue: "COEX",
+        organizer: "KIMES",
+        start: "",
+        end: "",
+        domestic: false,
+        tags: ["智慧醫療", "醫療器材"],
+        url: "https://www.kimes.kr/eng/"
+      },
+      {
+        name: "Naidex",
+        country: "英國",
+        city: "伯明罕",
+        venue: "NEC Birmingham",
+        organizer: "ROAR B2B",
+        start: "",
+        end: "",
+        domestic: false,
+        tags: ["輔具", "復健", "長期照護"],
+        url: "https://www.naidex.co.uk/"
+      },
+      {
+        name: "SantExpo",
+        country: "法國",
+        city: "巴黎",
+        venue: "Paris Expo Porte de Versailles",
+        organizer: "PG Organisation",
+        start: "",
+        end: "",
+        domestic: false,
+        tags: ["智慧醫療", "醫療器材"],
+        url: "https://www.santexpo.com/"
+      },
+      {
+        name: "ATSA Independent Living Expo",
+        country: "澳洲",
+        city: "悉尼",
+        venue: "Sydney Showground",
+        organizer: "ATSA",
+        start: "",
+        end: "",
+        domestic: false,
+        tags: ["輔具", "復健", "長期照護"],
+        url: "https://www.atsaindependentlivingexpo.com.au/"
+      },
+      {
+        name: "Zorg & ICT",
+        country: "荷蘭",
+        city: "烏特勒支",
+        venue: "Jaarbeurs Utrecht",
+        organizer: "Jaarbeurs",
+        start: "",
+        end: "",
+        domestic: false,
+        tags: ["智慧醫療", "遠距醫療"],
+        url: "https://www.zorg-en-ict.nl/"
+      },
+      {
+        name: "SEACare",
+        country: "馬來西亞",
+        city: "吉隆坡",
+        venue: "Kuala Lumpur Convention Centre",
+        organizer: "Qube Integrated Malaysia",
+        start: "",
+        end: "",
+        domestic: false,
+        tags: ["長期照護", "智慧醫療"],
+        url: "https://www.seacareasia.com/"
+      },
+      {
+        name: "WHX Dubai",
+        country: "阿聯酋",
+        city: "杜拜",
+        venue: "Dubai Exhibition Centre",
+        organizer: "Informa Markets",
+        start: "",
+        end: "",
+        domestic: false,
+        tags: ["智慧醫療", "醫療器材"],
+        url: "https://www.worldhealthexpo.com/events/healthcare/dubai/en/home.html"
+      },
+      {
+        name: "HIMSS Global Health Conference & Exhibition",
+        country: "美國",
+        city: "請查官方公告",
+        venue: "請查官方公告",
+        organizer: "HIMSS",
+        start: "",
+        end: "",
+        domestic: false,
+        tags: ["智慧醫療", "遠距醫療"],
+        url: "https://www.himss.org/global-conference"
+      },
+      {
+        name: "FIME",
+        country: "美國",
+        city: "邁阿密",
+        venue: "Miami Beach Convention Center",
+        organizer: "Informa Markets",
+        start: "",
+        end: "",
+        domestic: false,
+        tags: ["智慧醫療", "醫療器材"],
+        url: "https://www.fimeshow.com/"
+      }
+    ];
+
     const TOPICS = ["輔具", "長期照護", "復健", "智慧醫療", "遠距醫療", "醫療器材"];
-    let events = [];
     let region = "all";
     const selectedTopics = new Set();
     const $ = id => document.getElementById(id);
 
-    function monthOf(event) {
-      if (event.start) return event.start.slice(0, 7);
-      return event.monthHint || "";
-    }
-
-    function statusOf(event) {
+    function getStatus(event) {
       if (!event.start || !event.end) return "日期待公布";
+
       const now = new Date();
       const start = new Date(event.start + "T00:00:00");
       const end = new Date(event.end + "T23:59:59");
+
       if (now > end) return "已結束";
       if (now >= start) return "進行中";
       return "即將舉行";
     }
 
-    function setupFilters() {
-      [...new Set(events.map(event => event.country).filter(Boolean))]
+    function addFilterOptions() {
+      [...new Set(events.map(event => event.country))]
         .sort((a, b) => a.localeCompare(b, "zh-Hant"))
         .forEach(country => $("country").add(new Option(country, country)));
 
-      [...new Set(events.map(monthOf).filter(Boolean))].sort().forEach(month => {
-        const [year, monthNumber] = month.split("-");
-        const hasHint = events.some(event => !event.start && event.monthHint === month);
-        const label = `${year}年${Number(monthNumber)}月${hasHint ? "（含參考月份）" : ""}`;
-        $("month").add(new Option(label, month));
-      });
+      [...new Set(events.filter(event => event.start).map(event => event.start.slice(0, 7)))]
+        .sort()
+        .forEach(month => {
+          const [year, monthNumber] = month.split("-");
+          $("month").add(new Option(`${year}年${Number(monthNumber)}月`, month));
+        });
 
       TOPICS.forEach(topic => {
         const label = document.createElement("label");
-        label.className = "tagcheck";
+        label.className = "tag-option";
+
         const input = document.createElement("input");
         input.type = "checkbox";
         input.value = topic;
         input.addEventListener("change", () => {
-          input.checked ? selectedTopics.add(topic) : selectedTopics.delete(topic);
+          if (input.checked) selectedTopics.add(topic);
+          else selectedTopics.delete(topic);
           render();
         });
+
         label.append(input, document.createTextNode(topic));
-        $("tags").append(label);
+        $("tagFilters").append(label);
       });
     }
 
-    function addDetail(parent, title, value) {
-      const box = document.createElement("div");
-      box.className = "detail";
-      const small = document.createElement("small");
-      small.textContent = title;
-      const span = document.createElement("span");
-      span.textContent = value || "請查閱主辦單位公告";
-      box.append(small, span);
-      parent.append(box);
+    function addDetail(parent, label, value) {
+      const item = document.createElement("div");
+      item.className = "detail";
+
+      const title = document.createElement("small");
+      title.textContent = label;
+
+      const text = document.createElement("span");
+      text.textContent = value || "請查看主辦單位公告";
+
+      item.append(title, text);
+      parent.append(item);
     }
 
-    function calendarUrl(event) {
+    function getCalendarUrl(event) {
       if (!event.start || !event.end) return "";
+
       const nextDay = new Date(event.end + "T00:00:00Z");
       nextDay.setUTCDate(nextDay.getUTCDate() + 1);
-      const fmt = date => date.toISOString().slice(0, 10).replaceAll("-", "");
+      const formatDate = date => date.toISOString().slice(0, 10).replaceAll("-", "");
+
       const params = new URLSearchParams({
         action: "TEMPLATE",
         text: event.name,
-        dates: `${event.start.replaceAll("-", "")}/${fmt(nextDay)}`,
+        dates: `${event.start.replaceAll("-", "")}/${formatDate(nextDay)}`,
         location: [event.venue, event.city, event.country].filter(Boolean).join(", "),
-        details: `官方來源：${event.url || ""}`
+        details: `官方來源：${event.url}`
       });
+
       return "https://calendar.google.com/calendar/render?" + params;
     }
 
     function createCard(event) {
       const card = document.createElement("article");
-      card.className = "card";
+      card.className = "event-card";
+
       const stripe = document.createElement("div");
       stripe.className = "stripe";
 
       const top = document.createElement("div");
-      top.className = "cardtop";
+      top.className = "card-top";
+
       const title = document.createElement("h3");
-      title.textContent = event.name || "未命名展覽";
+      title.textContent = event.name;
+
       const verify = document.createElement("span");
       verify.className = "verify" + (!event.start || !event.end ? " pending" : "");
-      verify.textContent = event.start && event.end ? "日期已確認" : "日期待公布";
+      verify.textContent = event.start && event.end ? "日期已填入" : "日期待公布";
       top.append(title, verify);
 
       const meta = document.createElement("p");
-      meta.className = "meta";
+      meta.className = "event-meta";
       const dateText = event.start && event.end
         ? `${event.start} – ${event.end}`
         : "展期：日期待公布";
-      const hintText = !event.start && event.monthHint
-        ? `參考月份：${event.monthHint}（非確定展期）`
-        : "";
-      meta.textContent = [dateText, hintText, event.country, event.city, event.venue, event.organizer]
-        .filter(Boolean).join("　·　");
+      meta.textContent = [
+        dateText,
+        event.organizer,
+        event.country,
+        event.city,
+        event.venue
+      ].filter(Boolean).join("　·　");
 
       const status = document.createElement("span");
-      const state = statusOf(event);
+      const currentStatus = getStatus(event);
       status.className = "status";
-      if (state === "已結束") status.classList.add("ended");
-      if (state === "進行中") status.classList.add("active");
-      status.textContent = state;
+      status.textContent = currentStatus;
+      if (currentStatus === "已結束") status.classList.add("ended");
+      if (currentStatus === "進行中") status.classList.add("ongoing");
+      if (currentStatus === "日期待公布") status.classList.add("pending");
 
       const tags = document.createElement("div");
       tags.className = "tags";
-      (Array.isArray(event.tags) ? event.tags : []).forEach(topic => {
+      event.tags.forEach(topic => {
         const tag = document.createElement("span");
         tag.className = "tag";
         tag.textContent = topic;
@@ -227,69 +740,89 @@
       const details = document.createElement("details");
       const summary = document.createElement("summary");
       summary.textContent = "展覽資訊與官方來源＋";
+
       const body = document.createElement("div");
-      body.className = "detailbody";
+      body.className = "details-body";
       addDetail(body, "場館", event.venue);
-      addDetail(body, "地址", event.address);
       addDetail(body, "主辦單位", event.organizer);
+
       const source = document.createElement("a");
       source.className = "source";
-      source.href = event.url || "#";
+      source.href = event.url;
       source.target = "_blank";
       source.rel = "noopener noreferrer";
-      source.textContent = "官方網站 ↗";
+      source.textContent = "官方網站／資料來源 ↗";
       body.append(source);
+
       details.append(summary, body);
       card.append(stripe, top, meta, status, tags, details);
 
-      const calendar = calendarUrl(event);
-      if (calendar) {
-        const link = document.createElement("a");
-        link.className = "calendar";
-        link.href = calendar;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "＋ 加入 Google 日曆";
-        card.append(link);
+      const calendarUrl = getCalendarUrl(event);
+      if (calendarUrl) {
+        const calendar = document.createElement("a");
+        calendar.className = "calendar";
+        calendar.href = calendarUrl;
+        calendar.target = "_blank";
+        calendar.rel = "noopener noreferrer";
+        calendar.textContent = "＋ 加入 Google 日曆";
+        card.append(calendar);
       }
+
       return card;
     }
 
     function render() {
       const query = $("search").value.trim().toLocaleLowerCase();
-      const month = $("month").value;
-      const country = $("country").value;
-      const requestedStatus = $("status").value;
+      const selectedMonth = $("month").value;
+      const selectedCountry = $("country").value;
+      const wantedStatus = $("status").value;
 
-      const visible = events.filter(event => {
-        const status = statusOf(event);
-        const searchable = [event.name, event.country, event.city, event.venue, event.organizer,
-          ...(Array.isArray(event.tags) ? event.tags : [])].filter(Boolean).join(" ").toLocaleLowerCase();
-        if (region === "tw" && !event.domestic) return false;
-        if (region === "intl" && event.domestic) return false;
+      const filtered = events.filter(event => {
+        const status = getStatus(event);
+        const searchable = [
+          event.name, event.country, event.city, event.venue, event.organizer,
+          ...event.tags
+        ].join(" ").toLocaleLowerCase();
+
+        if (region === "taiwan" && !event.domestic) return false;
+        if (region === "international" && event.domestic) return false;
         if (query && !searchable.includes(query)) return false;
-        if (month && monthOf(event) !== month) return false;
-        if (country && event.country !== country) return false;
-        if ([...selectedTopics].some(topic => !(event.tags || []).includes(topic))) return false;
-        if (requestedStatus !== "all" && status !== requestedStatus) return false;
+        if (selectedMonth && (!event.start || event.start.slice(0, 7) !== selectedMonth)) return false;
+        if (selectedCountry && event.country !== selectedCountry) return false;
+        if ([...selectedTopics].some(topic => !event.tags.includes(topic))) return false;
+        if (wantedStatus !== "all" && status !== wantedStatus) return false;
         return true;
-      }).sort((a, b) => (a.start || monthOf(a) || "9999-99").localeCompare(b.start || monthOf(b) || "9999-99"));
+      }).sort((a, b) => {
+        if (!a.start && !b.start) return a.name.localeCompare(b.name, "zh-Hant");
+        if (!a.start) return 1;
+        if (!b.start) return -1;
+        return a.start.localeCompare(b.start);
+      });
 
-      $("list").replaceChildren(...visible.map(createCard));
-      $("count").textContent = `${visible.length} 檔展覽`;
-      $("empty").hidden = visible.length > 0;
-      $("upcoming").textContent = events.filter(event => ["即將舉行", "進行中"].includes(statusOf(event))).length;
-      $("twCount").textContent = events.filter(event => event.domestic).length;
-      $("intlCount").textContent = events.filter(event => !event.domestic).length;
-      $("tbaCount").textContent = events.filter(event => statusOf(event) === "日期待公布").length;
+      $("list").replaceChildren(...filtered.map(createCard));
+      $("count").textContent = `${filtered.length} 檔展覽`;
+      $("empty").hidden = filtered.length !== 0;
+
+      $("kUpcoming").textContent = events.filter(event =>
+        ["即將舉行", "進行中"].includes(getStatus(event))
+      ).length;
+      $("kTaiwan").textContent = events.filter(event => event.domestic).length;
+      $("kInternational").textContent = events.filter(event => !event.domestic).length;
+      $("kTba").textContent = events.filter(event => getStatus(event) === "日期待公布").length;
     }
 
-    function bindControls() {
-      document.querySelectorAll(".region").forEach(button => button.addEventListener("click", () => {
-        region = button.dataset.region;
-        document.querySelectorAll(".region").forEach(item => item.classList.toggle("active", item === button));
-        render();
-      }));
+    function init() {
+      addFilterOptions();
+
+      document.querySelectorAll(".region").forEach(button => {
+        button.addEventListener("click", () => {
+          region = button.dataset.region;
+          document.querySelectorAll(".region").forEach(item => {
+            item.classList.toggle("active", item === button);
+          });
+          render();
+        });
+      });
 
       ["search", "month", "country", "status"].forEach(id => {
         $(id).addEventListener(id === "search" ? "input" : "change", render);
@@ -301,48 +834,15 @@
         $("country").value = "";
         $("status").value = "all";
         selectedTopics.clear();
-        $("tags").querySelectorAll("input").forEach(input => { input.checked = false; });
+        $("tagFilters").querySelectorAll("input").forEach(input => {
+          input.checked = false;
+        });
         document.querySelector('[data-region="all"]').click();
       });
-    }
 
-    async function init() {
-      try {
-        const response = await fetch(`${DATA_URL}?v=${Date.now()}`, { cache: "no-store" });
-        if (!response.ok) throw new Error(`無法讀取 ${DATA_URL}（HTTP ${response.status}）`);
-        const payload = await response.json();
-        const rows = Array.isArray(payload) ? payload : payload.events;
-        if (!Array.isArray(rows)) throw new Error("JSON 格式錯誤，找不到 events 陣列");
-
-        events = rows.map(event => ({
-          ...event,
-          name: event.name || "未命名展覽",
-          country: event.country || "",
-          city: event.city || "",
-          venue: event.venue || "",
-          address: event.address || "",
-          organizer: event.organizer || "",
-          start: event.start || "",
-          end: event.end || "",
-          monthHint: event.monthHint || "",
-          tags: Array.isArray(event.tags) ? event.tags : [],
-          domestic: typeof event.domestic === "boolean"
-            ? event.domestic
-            : ["台灣", "臺灣", "Taiwan"].includes(event.country)
-        }));
-
-        const lastChecked = payload.lastChecked || "尚未檢查";
-        const updated = payload.updated || "尚未更新";
-        $("dataStatus").textContent = `最近檢查：${lastChecked}；資料更新：${updated}。`;
-        setupFilters();
-        bindControls();
-        render();
-      } catch (error) {
-        $("count").textContent = "展覽資料載入失敗";
-        $("dataStatus").textContent = error.message;
-        $("loadError").textContent = `${error.message}。請確認 data/expos.json 位於 Repository 根目錄的 data 資料夾，並透過 GitHub Pages 網址開啟網站。`;
-        $("loadError").hidden = false;
-      }
+      $("updated").textContent =
+        `頁面資料共 ${events.length} 檔；日期狀態依目前日期自動計算。`;
+      render();
     }
 
     init();
