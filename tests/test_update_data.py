@@ -1,9 +1,7 @@
 import json
 import tempfile
 import unittest
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.error import URLError
 from unittest.mock import patch
 
 import update_data
@@ -23,169 +21,93 @@ class FakeResponse:
         return self.content
 
 
-class UpdateDataTests(unittest.TestCase):
-    def test_feed_parses_and_filters_by_topic_keywords(self):
-        xml = b"""<rss><channel>
-          <item>
-            <title>Assistive technology innovations in Las Vegas 2027</title>
-            <description><![CDATA[<p>New long-term care products.</p>]]></description>
-            <link>https://example.test/expo</link>
-            <pubDate>Sat, 13 Dec 2025 00:00:00 GMT</pubDate>
-          </item>
-          <item>
-            <title>General health news</title>
-            <description>No matching topic terms.</description>
-            <link>https://example.test/news</link>
-          </item>
-        </channel></rss>"""
-        feed = {
-            "default_country": "其他國家",
-            "query_terms": ("exhibition",),
-            "locale": {"hl": "en-US", "gl": "US", "ceid": "US:en"},
-        }
+class OfficialExhibitionTests(unittest.TestCase):
+    def test_curated_data_contains_official_sites_and_required_fields(self):
+        self.assertGreaterEqual(len(update_data.OFFICIAL_EXHIBITIONS), 14)
+        expected_fields = {"title", "country", "city", "event_date", "tags", "link"}
+        for event in update_data.OFFICIAL_EXHIBITIONS:
+            with self.subTest(title=event["title"]):
+                self.assertEqual(set(event), expected_fields)
+                self.assertTrue(event["link"].startswith("https://"))
+                self.assertTrue(event["tags"])
+                self.assertTrue(set(event["tags"]).issubset(update_data.TOPIC_KEYWORDS))
 
-        with patch.object(update_data, "urlopen", return_value=FakeResponse(xml)):
-            records = update_data.fetch_feed(feed)
+    def test_initial_json_matches_the_curated_official_directory(self):
+        payload = json.loads(update_data.DATA_FILE.read_text(encoding="utf-8"))
+        self.assertEqual(len(payload["events"]), len(update_data.OFFICIAL_EXHIBITIONS))
+        self.assertEqual(payload["events"], list(update_data.OFFICIAL_EXHIBITIONS))
 
-        self.assertEqual(len(records), 1)
-        self.assertEqual(records[0]["region"], "美國")
-        self.assertEqual(records[0]["tags"], ["輔具", "長照"])
-        self.assertEqual(records[0]["publishedAt"], "2025-12-13T08:00+08:00")
+    def test_extracts_next_event_dates_from_official_jsonld(self):
+        parser = update_data.OfficialPageParser()
+        parser.feed("""<html><script type="application/ld+json">
+          {"@type":"Event","name":"Care Expo 2099",
+           "startDate":"2099-05-13","endDate":"2099-05-16"}
+        </script></html>""")
 
-    def test_topic_matched_result_does_not_need_exhibition_word_in_article(self):
-        xml = b"""<rss><channel>
-          <item>
-            <title>Telemedicine advances for rural communities</title>
-            <description>New digital health systems announced.</description>
-            <link>https://example.test/telehealth</link>
-          </item>
-        </channel></rss>"""
-        feed = {
-            "default_country": "其他國家",
-            "query_terms": ("healthcare expo",),
-            "locale": {"hl": "en-US", "gl": "US", "ceid": "US:en"},
-        }
-
-        with patch.object(update_data, "urlopen", return_value=FakeResponse(xml)):
-            records = update_data.fetch_feed(feed)
-
-        self.assertEqual(len(records), 1)
-        self.assertEqual(records[0]["tags"], ["遠距醫療", "智慧醫療"])
-
-    def test_japanese_feed_filters_topics_and_assigns_country(self):
-        xml = """<rss><channel>
-          <item>
-            <title>東京の福祉用具展示会</title>
-            <description>遠隔医療と介護の新しい技術</description>
-            <link>https://example.test/tokyo</link>
-          </item>
-          <item>
-            <title>東京の観光ニュース</title>
-            <description>地域の交通案内</description>
-            <link>https://example.test/care</link>
-          </item>
-          <item>
-            <title>大阪の展示会</title>
-            <description>医療機器の展示会</description>
-            <link>https://example.test/medical</link>
-          </item>
-        </channel></rss>""".encode()
-        feed = {
-            "default_country": "日本",
-            "query_terms": ("展示会", "エキスポ"),
-            "locale": {"hl": "ja", "gl": "JP", "ceid": "JP:ja"},
-        }
-
-        with patch.object(update_data, "urlopen", return_value=FakeResponse(xml)):
-            records = update_data.fetch_feed(feed)
-
-        self.assertEqual(len(records), 1)
-        self.assertEqual(records[0]["region"], "日本")
-        self.assertEqual(records[0]["tags"], ["輔具", "長照", "遠距醫療"])
-
-    def test_country_detection_uses_keywords_then_feed_default(self):
-        cases = (
-            ("Care expo in Taipei", "Taiwan", "台灣"),
-            ("Japan care exhibition in Tokyo", "美國", "日本"),
-            ("US assistive technology expo", "其他國家", "美國"),
-            ("MEDICA in Düsseldorf", "美國", "德國"),
-            ("Healthcare expo in Seoul", "美國", "韓國"),
-            ("Singapore health fair", "其他國家", "新加坡"),
-            ("Care exhibition in Paris", "美國", "其他國家"),
-            ("Unspecified care exhibition", None, "其他國家"),
+        self.assertEqual(
+            update_data.event_page_date(parser),
+            "2099-05-13 ~ 2099-05-16",
         )
-        for text, default_country, expected in cases:
-            with self.subTest(text=text):
-                self.assertEqual(update_data.detect_country(text, default_country), expected)
 
-    def test_update_deduplicates_and_keeps_latest_sixty(self):
-        start = datetime(2026, 1, 1, tzinfo=timezone(timedelta(hours=8)))
-        older_duplicate = {
-            "title": "Older duplicate",
-            "region": "台灣",
-            "tags": ["輔具"],
-            "publishedAt": start.isoformat(timespec="minutes"),
-            "url": "https://example.test/same",
-        }
-        taiwan_only = {
-            "title": "Taiwan event",
-            "region": "台灣",
-            "tags": ["長照"],
-            "publishedAt": start.isoformat(timespec="minutes"),
-            "url": "https://example.test/taiwan",
-        }
-        newer_duplicate = {
-            **older_duplicate,
-            "title": "Latest duplicate",
-            "region": "日本",
-            "publishedAt": (start + timedelta(days=2)).isoformat(timespec="minutes"),
-        }
-        worldwide = [
-            {
-                "title": f"Event {index}",
-                "region": "美國",
-                "tags": ["智慧醫療"],
-                "publishedAt": (start + timedelta(days=index + 3)).isoformat(timespec="minutes"),
-                "url": f"https://example.test/{index}",
-            }
-            for index in range(59)
-        ]
+    def test_extracts_official_date_ranges_from_html_text(self):
+        parser = update_data.OfficialPageParser()
+        parser.feed("<p>Next edition: May 13–16, 2099</p>")
+        self.assertEqual(
+            update_data.event_page_date(parser),
+            "2099-05-13 ~ 2099-05-16",
+        )
 
+    def test_extracts_official_city_and_country_from_event_location(self):
+        parser = update_data.OfficialPageParser()
+        parser.feed("""<script type="application/ld+json">
+          {"@type":"Event","location":{"@type":"Place",
+           "address":{"addressLocality":"Tokyo","addressCountry":"Japan"}}}
+        </script>""")
+        self.assertEqual(update_data.structured_location(parser), ("日本", "Tokyo"))
+
+    def test_no_confirmed_date_keeps_curated_event_and_official_link(self):
+        event = update_data.OFFICIAL_EXHIBITIONS[0]
+        with patch.object(update_data, "urlopen", side_effect=OSError("offline")):
+            refreshed = update_data.refresh_event(event)
+
+        self.assertEqual(refreshed["event_date"], update_data.UNKNOWN_DATE)
+        self.assertEqual(refreshed["link"], event["link"])
+        self.assertEqual(refreshed["title"], event["title"])
+
+    def test_successful_refresh_keeps_only_event_site_fields_and_topics(self):
+        event = update_data.OFFICIAL_EXHIBITIONS[0]
+        html = b"""<html><head>
+          <meta name="description" content="Assistive technology and rehabilitation">
+          </head><body>
+          <script type="application/ld+json">
+            {"@type":"Event","startDate":"2099-05-13","endDate":"2099-05-16"}
+          </script>
+          </body></html>"""
+
+        with patch.object(update_data, "urlopen", return_value=FakeResponse(html)):
+            refreshed = update_data.fetch_official_page(event)
+
+        self.assertEqual(
+            set(refreshed),
+            {"title", "country", "city", "event_date", "tags", "link"},
+        )
+        self.assertEqual(refreshed["tags"], ["輔具", "長照"])
+        self.assertEqual(refreshed["event_date"], "2099-05-13 ~ 2099-05-16")
+        self.assertEqual(refreshed["link"], event["link"])
+
+    def test_main_writes_nonempty_official_exhibition_data_on_network_failures(self):
         with tempfile.TemporaryDirectory() as directory:
-            data_file = Path(directory) / "data.json"
-            feeds = ({"name": "台灣"}, {"name": "美國/全球"})
+            output = Path(directory) / "data.json"
             with (
-                patch.object(update_data, "DATA_FILE", data_file),
-                patch.object(update_data, "FEEDS", feeds),
-                patch.object(
-                    update_data,
-                    "fetch_feed",
-                    side_effect=[[older_duplicate, taiwan_only], [newer_duplicate, *worldwide]],
-                ),
+                patch.object(update_data, "DATA_FILE", output),
+                patch.object(update_data, "urlopen", side_effect=OSError("offline")),
             ):
                 update_data.main()
+            payload = json.loads(output.read_text(encoding="utf-8"))
 
-            payload = json.loads(data_file.read_text(encoding="utf-8"))
-
-        self.assertEqual(len(payload["events"]), 60)
-        self.assertEqual(payload["events"][0]["title"], "Event 58")
-        duplicate = next(event for event in payload["events"] if event["url"].endswith("/same"))
-        self.assertEqual(duplicate["title"], "Latest duplicate")
-
-    def test_all_feed_failures_leave_existing_data_untouched(self):
-        with tempfile.TemporaryDirectory() as directory:
-            data_file = Path(directory) / "data.json"
-            data_file.write_text('{"events": ["keep"]}\n', encoding="utf-8")
-            feeds = ({"name": "台灣"}, {"name": "美國/全球"})
-            with (
-                patch.object(update_data, "DATA_FILE", data_file),
-                patch.object(update_data, "FEEDS", feeds),
-                patch.object(update_data, "fetch_feed", side_effect=URLError("offline")),
-            ):
-                with self.assertRaises(RuntimeError):
-                    update_data.main()
-
-            self.assertEqual(data_file.read_text(encoding="utf-8"), '{"events": ["keep"]}\n')
+        self.assertEqual(len(payload["events"]), len(update_data.OFFICIAL_EXHIBITIONS))
+        self.assertTrue(payload["updatedAt"])
+        self.assertEqual(payload["events"][0]["title"], "ATLife 臺灣輔具暨長期照護大展")
 
 
 if __name__ == "__main__":
