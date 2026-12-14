@@ -21,26 +21,50 @@ USER_AGENT = "CareScapeExhibitionNotice/1.0"
 LIMIT = 60
 
 TOPICS = {
-    "輔具": ("輔具", "assistive technology", "rehabilitation"),
-    "長照": ("長照", "長期照護", "長期照顧", "long-term care", "elderly care"),
-    "遠距醫療": ("遠距醫療", "telemedicine", "telehealth"),
-    "智慧醫療": ("智慧醫療", "smart healthcare", "digital health"),
+    "輔具": (
+        "輔具", "assistive technology", "rehabilitation",
+        "福祉用具", "福祉機器", "リハビリ",
+    ),
+    "長照": (
+        "長照", "長期照護", "長期照顧", "long-term care", "elderly care",
+        "介護", "高齢者ケア",
+    ),
+    "遠距醫療": ("遠距醫療", "telemedicine", "telehealth", "遠隔医療", "オンライン診療"),
+    "智慧醫療": (
+        "智慧醫療", "smart healthcare", "digital health",
+        "スマート医療", "スマートヘルスケア",
+    ),
 }
+EXHIBITION_TERMS = (
+    "展覽", "博覽會", "展示会", "エキスポ", "expo", "exhibition", "fair", "summit",
+)
 FEEDS = (
     {
-        "region": "taiwan",
-        "query_terms": (
-            "展覽", "博覽會", "醫療展", "醫療科技展", "exhibition", "expo",
-        ),
+        "name": "台灣",
+        "default_country": "台灣",
+        "query_terms": ("展覽", "博覽會", "醫療展", "醫療科技展", "exhibition", "expo"),
         "locale": {"hl": "zh-TW", "gl": "TW", "ceid": "TW:zh-Hant"},
     },
     {
-        "region": "worldwide",
+        "name": "美國/全球",
+        "default_country": "其他國家",
         "query_terms": (
             "exhibition", "medical exhibition", "expo", "healthcare expo",
-            "medical fair", "trade fair", "展覽", "博覽會",
+            "medical fair", "trade fair", "summit", "展覽", "博覽會",
         ),
         "locale": {"hl": "en-US", "gl": "US", "ceid": "US:en"},
+    },
+    {
+        "name": "日本",
+        "default_country": "日本",
+        "query_terms": ("展示会", "エキスポ"),
+        "locale": {"hl": "ja", "gl": "JP", "ceid": "JP:ja"},
+    },
+    {
+        "name": "德國/歐洲",
+        "default_country": "德國",
+        "query_terms": ("MEDICA", "REHACARE", "exhibition", "expo", "fair", "summit"),
+        "locale": {"hl": "en", "gl": "DE", "ceid": "DE:en"},
     },
 )
 
@@ -74,10 +98,47 @@ def matched_topics(text):
     ]
 
 
+def contains_keyword(text, keyword):
+    keyword = keyword.casefold()
+    if keyword.isascii():
+        pattern = r"(?<![a-z0-9])" + re.escape(keyword).replace(r"\ ", r"\s+") + r"(?![a-z0-9])"
+        return re.search(pattern, text.casefold()) is not None
+    return keyword in text.casefold()
+
+
+COUNTRY_KEYWORDS = (
+    ("台灣", ("台灣", "臺灣", "台北", "臺北", "高雄", "Taiwan", "Taipei", "Kaohsiung")),
+    ("日本", ("日本", "東京", "大阪", "Japan", "Japanese", "Tokyo", "Osaka")),
+    ("美國", ("美國", "USA", "U.S.", "US", "America", "American", "United States", "Las Vegas", "CES")),
+    ("德國", ("德國", "杜塞道夫", "Germany", "German", "Dusseldorf", "Düsseldorf", "MEDICA")),
+    ("韓國", ("韓國", "南韓", "首爾", "Korea", "Korean", "South Korea", "Seoul")),
+    ("新加坡", ("新加坡", "Singapore", "Singaporean")),
+)
+OTHER_COUNTRY_KEYWORDS = (
+    "法國", "France", "Paris", "英國", "United Kingdom", "Britain", "UK", "London",
+    "中國", "China", "Beijing", "香港", "Hong Kong", "澳洲", "Australia", "Sydney",
+    "泰國", "Thailand", "Bangkok", "馬來西亞", "Malaysia", "Kuala Lumpur",
+    "荷蘭", "Netherlands", "Amsterdam", "Utrecht", "瑞士", "Switzerland", "Zurich",
+    "俄羅斯", "Russia", "Moscow", "阿聯酋", "UAE", "Dubai", "Canada", "India",
+    "Brazil", "Italy", "Spain",
+)
+
+
+def detect_country(text, default_country):
+    for country, keywords in COUNTRY_KEYWORDS:
+        if any(contains_keyword(text, keyword) for keyword in keywords):
+            return country
+    if any(contains_keyword(text, keyword) for keyword in OTHER_COUNTRY_KEYWORDS):
+        return "其他國家"
+    return default_country or "其他國家"
+
+
 def fetch_feed(feed):
-    query = (
-        f'({" OR ".join(feed["query_terms"])}) '
-        f'({" OR ".join(keyword for keywords in TOPICS.values() for keyword in keywords)})'
+    topic_terms = tuple(keyword for keywords in TOPICS.values() for keyword in keywords)
+    query = "({}) ({}) ({})".format(
+        " OR ".join(feed["query_terms"]),
+        " OR ".join(topic_terms),
+        " OR ".join(EXHIBITION_TERMS),
     )
     url = "https://news.google.com/rss/search?" + urlencode(
         {"q": query, **feed["locale"]}
@@ -91,8 +152,11 @@ def fetch_feed(feed):
     for item in root.findall(".//item"):
         title = clean_text(item.findtext("title"))
         summary = clean_text(item.findtext("description"))
-        topics = matched_topics(f"{title} {summary}")
+        searchable = f"{title} {summary}"
+        topics = matched_topics(searchable)
         if not title or not topics:
+            continue
+        if not any(contains_keyword(searchable, term) for term in EXHIBITION_TERMS):
             continue
 
         link = (item.findtext("link") or "").strip()
@@ -101,7 +165,7 @@ def fetch_feed(feed):
         published = parse_published(item.findtext("pubDate"))
         records.append({
             "title": title,
-            "region": feed["region"],
+            "region": detect_country(searchable, feed.get("default_country")),
             "tags": topics,
             "publishedAt": published.isoformat(timespec="minutes") if published else None,
             "url": link,
@@ -116,7 +180,8 @@ def main():
         try:
             records = fetch_feed(feed)
         except (URLError, TimeoutError, ET.ParseError, OSError) as error:
-            print(f"無法讀取 {feed['region']} Google News RSS：{error}", file=sys.stderr)
+            source_name = feed.get("name", feed.get("region", "unknown"))
+            print(f"無法讀取 {source_name} Google News RSS：{error}", file=sys.stderr)
             continue
         succeeded += 1
         all_records.extend(records)
