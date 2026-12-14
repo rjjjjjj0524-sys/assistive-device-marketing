@@ -35,9 +35,6 @@ TOPICS = {
         "スマート医療", "スマートヘルスケア",
     ),
 }
-EXHIBITION_TERMS = (
-    "展覽", "博覽會", "展示会", "エキスポ", "expo", "exhibition", "fair", "summit",
-)
 FEEDS = (
     {
         "name": "台灣",
@@ -135,10 +132,9 @@ def detect_country(text, default_country):
 
 def fetch_feed(feed):
     topic_terms = tuple(keyword for keywords in TOPICS.values() for keyword in keywords)
-    query = "({}) ({}) ({})".format(
+    query = "({}) ({})".format(
         " OR ".join(feed["query_terms"]),
         " OR ".join(topic_terms),
-        " OR ".join(EXHIBITION_TERMS),
     )
     url = "https://news.google.com/rss/search?" + urlencode(
         {"q": query, **feed["locale"]}
@@ -155,8 +151,6 @@ def fetch_feed(feed):
         searchable = f"{title} {summary}"
         topics = matched_topics(searchable)
         if not title or not topics:
-            continue
-        if not any(contains_keyword(searchable, term) for term in EXHIBITION_TERMS):
             continue
 
         link = (item.findtext("link") or "").strip()
