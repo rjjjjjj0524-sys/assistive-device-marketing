@@ -1,6 +1,11 @@
 name: Update exhibition announcements
 
 on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - data.json
   schedule:
     - cron: '0 */12 * * *'
   workflow_dispatch:

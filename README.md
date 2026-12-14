@@ -8,6 +8,6 @@
 
 ## 自動更新
 
-`.github/workflows/update_exhibitions.yml` 每 12 小時執行 `update_data.py`，也可從 **Actions → Update exhibition announcements → Run workflow** 手動觸發。若 `data.json` 有變更，workflow 會提交並推送回 `main`。RSS 暫時不可用時，更新程式會保留既有資料並讓 workflow 失敗，避免以空資料覆蓋網站內容。
+`.github/workflows/update_exhibitions.yml` 在 `main` 有程式變更時立即執行，之後每 12 小時自動更新，也可從 **Actions → Update exhibition announcements → Run workflow** 手動觸發。若 `data.json` 有變更，workflow 會提交並推送回 `main`；資料檔自身的更新不會觸發重複執行。RSS 暫時不可用時，更新程式會保留既有資料並讓 workflow 失敗，避免以空資料覆蓋網站內容。
 
-更新程式只使用 Python 標準函式庫，確認標題或摘要同時含有照護領域與展覽相關詞彙後，才會寫入 UTF-8 的 `data.json`。國家會依新聞內容辨識為台灣、日本、美國、德國、韓國、新加坡或其他國家。初次部署後，請先手動執行一次 workflow 以載入公告。
+更新程式只使用 Python 標準函式庫，從展覽相關 RSS 搜尋中保留所有標題或摘要含有照護領域關鍵字的公告，不要求文章本身重複出現「展覽／Expo」字樣。國家會依新聞內容辨識為台灣、日本、美國、德國、韓國、新加坡或其他國家。首次程式更新合併到 `main` 後會自動執行抓取。

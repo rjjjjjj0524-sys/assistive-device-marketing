@@ -27,7 +27,7 @@ class UpdateDataTests(unittest.TestCase):
     def test_feed_parses_and_filters_by_topic_keywords(self):
         xml = b"""<rss><channel>
           <item>
-            <title>Assistive technology exhibition in Las Vegas 2027 announced</title>
+            <title>Assistive technology innovations in Las Vegas 2027</title>
             <description><![CDATA[<p>New long-term care products.</p>]]></description>
             <link>https://example.test/expo</link>
             <pubDate>Sat, 13 Dec 2025 00:00:00 GMT</pubDate>
@@ -52,7 +52,27 @@ class UpdateDataTests(unittest.TestCase):
         self.assertEqual(records[0]["tags"], ["輔具", "長照"])
         self.assertEqual(records[0]["publishedAt"], "2025-12-13T08:00+08:00")
 
-    def test_japanese_feed_requires_topic_and_exhibition_terms(self):
+    def test_topic_matched_result_does_not_need_exhibition_word_in_article(self):
+        xml = b"""<rss><channel>
+          <item>
+            <title>Telemedicine advances for rural communities</title>
+            <description>New digital health systems announced.</description>
+            <link>https://example.test/telehealth</link>
+          </item>
+        </channel></rss>"""
+        feed = {
+            "default_country": "其他國家",
+            "query_terms": ("healthcare expo",),
+            "locale": {"hl": "en-US", "gl": "US", "ceid": "US:en"},
+        }
+
+        with patch.object(update_data, "urlopen", return_value=FakeResponse(xml)):
+            records = update_data.fetch_feed(feed)
+
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["tags"], ["遠距醫療", "智慧醫療"])
+
+    def test_japanese_feed_filters_topics_and_assigns_country(self):
         xml = """<rss><channel>
           <item>
             <title>東京の福祉用具展示会</title>
@@ -60,8 +80,8 @@ class UpdateDataTests(unittest.TestCase):
             <link>https://example.test/tokyo</link>
           </item>
           <item>
-            <title>東京の介護ニュース</title>
-            <description>地域の高齢者ケアを紹介</description>
+            <title>東京の観光ニュース</title>
+            <description>地域の交通案内</description>
             <link>https://example.test/care</link>
           </item>
           <item>
