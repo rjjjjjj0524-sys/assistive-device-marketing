@@ -38,6 +38,14 @@
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
       padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper);
     }
+    .country-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .country-filter {
+      padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px;
+      background: white; color: var(--ink); cursor: pointer; font-size: 13px;
+    }
+    .filter-title { display: block; margin-bottom: 7px; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .country-filter:hover { border-color: var(--green); }
+    .country-filter[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: white; }
     label { display: grid; gap: 7px; color: var(--muted); font-size: 13px; font-weight: 700; }
     select {
       width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 9px;
@@ -92,13 +100,10 @@
   <main class="wrap">
     <section aria-label="展覽篩選">
       <div class="toolbar">
-        <label for="region-filter">地區
-          <select id="region-filter">
-            <option value="all">全部地區</option>
-            <option value="taiwan">台灣</option>
-            <option value="worldwide">全世界</option>
-          </select>
-        </label>
+        <div>
+          <span class="filter-title">國家</span>
+          <div id="country-filters" class="country-filters" role="group" aria-label="國家篩選"></div>
+        </div>
         <label for="topic-filter">領域關鍵字
           <select id="topic-filter">
             <option value="all">全部領域</option>
@@ -123,11 +128,33 @@
   <script>
     "use strict";
     const TOPICS = ["輔具", "長照", "遠距醫療", "智慧醫療"];
+    const COUNTRIES = ["台灣", "日本", "美國", "德國", "韓國", "新加坡", "其他國家"];
     const list = document.getElementById("list");
     const message = document.getElementById("message");
-    const regionFilter = document.getElementById("region-filter");
     const topicFilter = document.getElementById("topic-filter");
+    const countryFilters = document.getElementById("country-filters");
+    let selectedCountry = "";
     let exhibitions = [];
+
+    function addCountryFilters() {
+      const options = [["", "全部國家"], ...COUNTRIES.map(country => [country, country])];
+      options.forEach(([value, label]) => {
+        const button = document.createElement("button");
+        button.className = "country-filter";
+        button.type = "button";
+        button.dataset.country = value;
+        button.textContent = label;
+        button.setAttribute("aria-pressed", String(value === selectedCountry));
+        button.addEventListener("click", () => {
+          selectedCountry = value;
+          countryFilters.querySelectorAll("button").forEach(option => {
+            option.setAttribute("aria-pressed", String(option.dataset.country === selectedCountry));
+          });
+          render();
+        });
+        countryFilters.append(button);
+      });
+    }
 
     function showDate(value) {
       if (!value) return "發布時間未提供";
@@ -152,7 +179,7 @@
       badges.className = "badges";
       const region = document.createElement("span");
       region.className = "region";
-      region.textContent = event.region === "taiwan" ? "台灣" : "全世界";
+      region.textContent = event.region;
       badges.append(region);
 
       const title = document.createElement("h3");
@@ -182,10 +209,9 @@
     }
 
     function render() {
-      const region = regionFilter.value;
       const topic = topicFilter.value;
       const filtered = exhibitions.filter(event =>
-        (region === "all" || event.region === region) &&
+        (!selectedCountry || event.region === selectedCountry) &&
         (topic === "all" || event.tags.includes(topic))
       );
       list.replaceChildren(...filtered.map(createCard));
@@ -204,7 +230,7 @@
           event && typeof event.title === "string" &&
           typeof event.url === "string" && Array.isArray(event.tags) &&
           TOPICS.some(topic => event.tags.includes(topic)) &&
-          ["taiwan", "worldwide"].includes(event.region)
+          COUNTRIES.includes(event.region)
         );
 
         const updated = document.getElementById("updated");
@@ -227,8 +253,8 @@
       }
     }
 
-    regionFilter.addEventListener("change", render);
     topicFilter.addEventListener("change", render);
+    addCountryFilters();
     loadData();
   </script>
 </body>
