@@ -1,185 +1,39 @@
 {
-  "updatedAt": null,
+  "updatedAt": "2026-12-14T10:28:54+08:00",
   "events": [
-    {
-      "title": "ATLife 臺灣輔具暨長期照護大展",
-      "country": "台灣",
-      "city": "台北",
-      "event_date": "依官網最新公告",
-      "tags": [
-        "輔具",
-        "長照"
-      ],
-      "link": "https://www.chanchao.com.tw/ATLife/",
-      "website_status": "尚未檢查"
-    },
-    {
-      "title": "台北國際照顧博覽會 Cares Expo Taipei",
-      "country": "台灣",
-      "city": "台北",
-      "event_date": "依官網最新公告",
-      "tags": [
-        "長照",
-        "智慧醫療"
-      ],
-      "link": "https://www.caresexpo.com/",
-      "website_status": "尚未檢查"
-    },
-    {
-      "title": "台灣醫療科技展 Healthcare+ Expo Taiwan",
-      "country": "台灣",
-      "city": "台北",
-      "event_date": "依官網最新公告",
-      "tags": [
-        "遠距醫療",
-        "智慧醫療"
-      ],
-      "link": "https://expo.taiwan-healthcare.org/",
-      "website_status": "尚未檢查"
-    },
-    {
-      "title": "台灣國際醫療暨健康照護展 Medical Taiwan",
-      "country": "台灣",
-      "city": "台北",
-      "event_date": "依官網最新公告",
-      "tags": [
-        "長照",
-        "智慧醫療"
-      ],
-      "link": "https://www.medicaltaiwan.com.tw/",
-      "website_status": "尚未檢查"
-    },
-    {
-      "title": "東京國際福祉機器展 H.C.R.",
-      "country": "日本",
-      "city": "東京",
-      "event_date": "依官網最新公告",
-      "tags": [
-        "輔具",
-        "長照"
-      ],
-      "link": "https://www.hcr.or.jp/",
-      "website_status": "尚未檢查"
-    },
-    {
-      "title": "日本國際介護與護理展 CareTEX",
-      "country": "日本",
-      "city": "東京",
-      "event_date": "依官網最新公告",
-      "tags": [
-        "長照",
-        "輔具"
-      ],
-      "link": "https://caretex.jp/",
-      "website_status": "尚未檢查"
-    },
-    {
-      "title": "日本醫療展 Medical Japan",
-      "country": "日本",
-      "city": "大阪",
-      "event_date": "依官網最新公告",
-      "tags": [
-        "智慧醫療",
-        "遠距醫療"
-      ],
-      "link": "https://www.medical-jpn.jp/",
-      "website_status": "尚未檢查"
-    },
     {
       "title": "杜塞道夫國際輔具與復健展 REHACARE",
       "country": "德國",
-      "city": "杜塞道夫",
-      "event_date": "依官網最新公告",
+      "city": "Düsseldorf",
+      "event_date": "2026-09-23 ~ 2026-09-26",
       "tags": [
-        "輔具",
-        "長照"
+        "輔具"
       ],
       "link": "https://www.rehacare.com/",
-      "website_status": "尚未檢查"
+      "website_status": "可連線"
     },
     {
       "title": "杜塞道夫國際醫療器材展 MEDICA",
       "country": "德國",
-      "city": "杜塞道夫",
-      "event_date": "依官網最新公告",
+      "city": "Düsseldorf",
+      "event_date": "2026-11-16 ~ 2026-11-19",
       "tags": [
         "智慧醫療",
         "遠距醫療"
       ],
       "link": "https://www.medica-tradefair.com/",
-      "website_status": "尚未檢查"
-    },
-    {
-      "title": "HIMSS 全球健康與醫療資訊大會",
-      "country": "美國",
-      "city": "拉斯維加斯",
-      "event_date": "依官網最新公告",
-      "tags": [
-        "智慧醫療",
-        "遠距醫療"
-      ],
-      "link": "https://www.himssconference.com/",
-      "website_status": "尚未檢查"
-    },
-    {
-      "title": "美國復健與輔具展 Abilities Expo",
-      "country": "美國",
-      "city": "城市依官網公告",
-      "event_date": "依官網最新公告",
-      "tags": [
-        "輔具",
-        "長照"
-      ],
-      "link": "https://www.abilities.com/",
-      "website_status": "尚未檢查"
-    },
-    {
-      "title": "韓國國際醫療器材暨醫院設備展 KIMES",
-      "country": "韓國",
-      "city": "首爾",
-      "event_date": "依官網最新公告",
-      "tags": [
-        "智慧醫療",
-        "遠距醫療"
-      ],
-      "link": "https://www.kimes.kr/",
-      "website_status": "尚未檢查"
-    },
-    {
-      "title": "新加坡國際醫療展 Medical Fair Asia",
-      "country": "新加坡",
-      "city": "新加坡",
-      "event_date": "依官網最新公告",
-      "tags": [
-        "智慧醫療",
-        "輔具"
-      ],
-      "link": "https://www.medicalfair-asia.com/",
-      "website_status": "尚未檢查"
-    },
-    {
-      "title": "杜拜阿拉伯國際醫療設備展 Arab Health",
-      "country": "阿聯酋 (杜拜)",
-      "city": "杜拜",
-      "event_date": "依官網最新公告",
-      "tags": [
-        "智慧醫療",
-        "遠距醫療"
-      ],
-      "link": "https://arabhealthonline.com/",
-      "website_status": "尚未檢查"
+      "website_status": "可連線"
     },
     {
       "title": "Naidex 英國國際輔具與無障礙展",
       "country": "英國",
-      "city": "伯明罕",
-      "event_date": "依官網最新公告",
+      "city": "Marston Green",
+      "event_date": "2027-03-23 ~ 2027-03-24",
       "tags": [
-        "輔具",
-        "長照"
+        "輔具"
       ],
       "link": "https://www.naidex.co.uk/",
-      "website_status": "尚未檢查"
+      "website_status": "可連線"
     },
     {
       "title": "Digital Healthcare Show",
@@ -191,19 +45,19 @@
         "智慧醫療"
       ],
       "link": "https://digitalhealthcareshow.com/",
-      "website_status": "尚未檢查"
+      "website_status": "暫時無法確認"
     },
     {
       "title": "HLTH Europe",
       "country": "荷蘭",
-      "city": "阿姆斯特丹",
-      "event_date": "依官網最新公告",
+      "city": "Amsterdam",
+      "event_date": "2026-06-15 ~ 2026-06-18",
       "tags": [
         "遠距醫療",
         "智慧醫療"
       ],
       "link": "https://europe.hlth.com/",
-      "website_status": "尚未檢查"
+      "website_status": "可連線"
     },
     {
       "title": "Zorg & ICT 荷蘭醫療照護展",
@@ -215,7 +69,7 @@
         "智慧醫療"
       ],
       "link": "https://www.zorg-en-ict.nl/",
-      "website_status": "尚未檢查"
+      "website_status": "可連線"
     },
     {
       "title": "Swiss Medtech Expo",
@@ -227,90 +81,240 @@
         "智慧醫療"
       ],
       "link": "https://www.medtech-expo.ch/",
-      "website_status": "尚未檢查"
+      "website_status": "可連線"
     },
     {
       "title": "SantExpo 法國國際醫療照護展",
       "country": "法國",
       "city": "巴黎",
-      "event_date": "依官網最新公告",
+      "event_date": "2027-05-25 ~ 2027-05-27",
       "tags": [
         "長照",
         "智慧醫療"
       ],
       "link": "https://www.santexpo.com/",
-      "website_status": "尚未檢查"
+      "website_status": "可連線"
     },
     {
       "title": "Global Expo on Health, Social Care & Assistive Technology",
       "country": "愛爾蘭",
       "city": "依官網公告",
-      "event_date": "依官網最新公告",
+      "event_date": "2027-02-24 ~ 2027-02-25",
       "tags": [
-        "輔具",
-        "長照"
+        "輔具"
       ],
       "link": "https://globalhealthexpo2027.org/",
-      "website_status": "尚未檢查"
+      "website_status": "可連線"
     },
     {
       "title": "Zero Project Conference",
       "country": "奧地利",
       "city": "維也納",
-      "event_date": "依官網最新公告",
+      "event_date": "2027-02-10 ~ 2027-02-12",
       "tags": [
         "輔具",
         "長照"
       ],
       "link": "https://zeroproject.org/",
-      "website_status": "尚未檢查"
+      "website_status": "可連線"
     },
     {
       "title": "AAATE 歐洲輔具技術年會",
       "country": "比利時",
       "city": "依官網公告",
-      "event_date": "依官網最新公告",
+      "event_date": "2027-09-08 ~ 2027-09-10",
       "tags": [
         "輔具"
       ],
       "link": "https://aaate.net/",
-      "website_status": "尚未檢查"
+      "website_status": "可連線"
     },
     {
-      "title": "Medical Fair Thailand",
-      "country": "泰國",
-      "city": "曼谷",
-      "event_date": "依官網最新公告",
-      "tags": [
-        "輔具",
-        "智慧醫療"
-      ],
-      "link": "https://www.medicalfair-thailand.com/",
-      "website_status": "尚未檢查"
-    },
-    {
-      "title": "Medical Fair India",
-      "country": "印度",
-      "city": "孟買",
-      "event_date": "依官網最新公告",
-      "tags": [
-        "輔具",
-        "智慧醫療"
-      ],
-      "link": "https://www.medicalfair-india.com/",
-      "website_status": "尚未檢查"
-    },
-    {
-      "title": "ATSA Independent Living Expo",
-      "country": "澳洲",
-      "city": "依官網公告",
+      "title": "ATLife 臺灣輔具暨長期照護大展",
+      "country": "台灣",
+      "city": "台北",
       "event_date": "依官網最新公告",
       "tags": [
         "輔具",
         "長照"
       ],
+      "link": "https://www.chanchao.com.tw/ATLife/",
+      "website_status": "可連線"
+    },
+    {
+      "title": "台北國際照顧博覽會 Cares Expo Taipei",
+      "country": "台灣",
+      "city": "台北",
+      "event_date": "依官網最新公告",
+      "tags": [
+        "長照",
+        "智慧醫療"
+      ],
+      "link": "https://www.caresexpo.com/",
+      "website_status": "可連線"
+    },
+    {
+      "title": "台灣醫療科技展 Healthcare+ Expo Taiwan",
+      "country": "台灣",
+      "city": "台北",
+      "event_date": "依官網最新公告",
+      "tags": [
+        "遠距醫療",
+        "智慧醫療"
+      ],
+      "link": "https://expo.taiwan-healthcare.org/",
+      "website_status": "可連線"
+    },
+    {
+      "title": "台灣國際醫療暨健康照護展 Medical Taiwan",
+      "country": "台灣",
+      "city": "台北",
+      "event_date": "依官網最新公告",
+      "tags": [
+        "長照",
+        "智慧醫療"
+      ],
+      "link": "https://www.medicaltaiwan.com.tw/",
+      "website_status": "可連線"
+    },
+    {
+      "title": "東京國際福祉機器展 H.C.R.",
+      "country": "日本",
+      "city": "東京",
+      "event_date": "依官網最新公告",
+      "tags": [
+        "輔具",
+        "長照"
+      ],
+      "link": "https://www.hcr.or.jp/",
+      "website_status": "暫時無法確認"
+    },
+    {
+      "title": "日本國際介護與護理展 CareTEX",
+      "country": "日本",
+      "city": "東京",
+      "event_date": "依官網最新公告",
+      "tags": [
+        "長照"
+      ],
+      "link": "https://caretex.jp/",
+      "website_status": "可連線"
+    },
+    {
+      "title": "日本醫療展 Medical Japan",
+      "country": "日本",
+      "city": "大阪",
+      "event_date": "2027-05-26 ~ 2027-05-28",
+      "tags": [
+        "長照"
+      ],
+      "link": "https://www.medical-jpn.jp/",
+      "website_status": "可連線"
+    },
+    {
+      "title": "韓國國際醫療器材暨醫院設備展 KIMES",
+      "country": "韓國",
+      "city": "首爾",
+      "event_date": "依官網最新公告",
+      "tags": [
+        "智慧醫療",
+        "遠距醫療"
+      ],
+      "link": "https://www.kimes.kr/",
+      "website_status": "可連線"
+    },
+    {
+      "title": "新加坡國際醫療展 Medical Fair Asia",
+      "country": "德國",
+      "city": "新加坡",
+      "event_date": "依官網最新公告",
+      "tags": [
+        "智慧醫療",
+        "輔具"
+      ],
+      "link": "https://www.medicalfair-asia.com/",
+      "website_status": "可連線"
+    },
+    {
+      "title": "Medical Fair Thailand",
+      "country": "德國",
+      "city": "曼谷",
+      "event_date": "2027-09-08 ~ 2027-09-10",
+      "tags": [
+        "輔具",
+        "智慧醫療"
+      ],
+      "link": "https://www.medicalfair-thailand.com/",
+      "website_status": "可連線"
+    },
+    {
+      "title": "Medical Fair India",
+      "country": "德國",
+      "city": "孟買",
+      "event_date": "2027-03-13 ~ 2027-03-15",
+      "tags": [
+        "輔具",
+        "智慧醫療"
+      ],
+      "link": "https://www.medicalfair-india.com/",
+      "website_status": "可連線"
+    },
+    {
+      "title": "ATSA Independent Living Expo",
+      "country": "澳洲",
+      "city": "依官網公告",
+      "event_date": "2027-05-19 ~ 2027-05-20",
+      "tags": [
+        "輔具",
+        "長照"
+      ],
       "link": "https://www.atsa.org.au/",
-      "website_status": "尚未檢查"
+      "website_status": "可連線"
+    },
+    {
+      "title": "Care & Rehabilitation Expo China",
+      "country": "中國",
+      "city": "北京",
+      "event_date": "2026-09-03 ~ 2026-09-05",
+      "tags": [
+        "輔具"
+      ],
+      "link": "https://www.crexpo.cn/en",
+      "website_status": "可連線"
+    },
+    {
+      "title": "HIMSS 全球健康與醫療資訊大會",
+      "country": "美國",
+      "city": "Las Vegas",
+      "event_date": "2025-03-03 ~ 2025-03-06",
+      "tags": [
+        "智慧醫療"
+      ],
+      "link": "https://www.himssconference.com/",
+      "website_status": "可連線"
+    },
+    {
+      "title": "美國復健與輔具展 Abilities Expo",
+      "country": "美國",
+      "city": "城市依官網公告",
+      "event_date": "2026-07-31 ~ 2027-08-02",
+      "tags": [
+        "輔具"
+      ],
+      "link": "https://www.abilities.com/",
+      "website_status": "可連線"
+    },
+    {
+      "title": "杜拜阿拉伯國際醫療設備展 Arab Health",
+      "country": "阿聯酋 (杜拜)",
+      "city": "杜拜",
+      "event_date": "依官網最新公告",
+      "tags": [
+        "智慧醫療",
+        "遠距醫療"
+      ],
+      "link": "https://arabhealthonline.com/",
+      "website_status": "暫時無法確認"
     },
     {
       "title": "Canadian Disability Tech Summit",
@@ -322,43 +326,31 @@
         "智慧醫療"
       ],
       "link": "https://disabilitytechsummit.ca/",
-      "website_status": "尚未檢查"
+      "website_status": "暫時無法確認"
     },
     {
       "title": "Hospitalar 巴西國際醫療與復健展",
       "country": "巴西",
-      "city": "聖保羅",
-      "event_date": "依官網最新公告",
+      "city": "Sao Paulo",
+      "event_date": "2027-05-18 ~ 2027-05-21",
       "tags": [
         "輔具",
         "智慧醫療"
       ],
       "link": "https://www.hospitalar.com/",
-      "website_status": "尚未檢查"
+      "website_status": "可連線"
     },
     {
       "title": "Global Health Exhibition Saudi Arabia",
       "country": "沙烏地阿拉伯",
-      "city": "利雅德",
-      "event_date": "依官網最新公告",
+      "city": "Malham, Riyadh",
+      "event_date": "2027-10-25 ~ 2027-10-28",
       "tags": [
         "智慧醫療",
         "遠距醫療"
       ],
       "link": "https://www.globalhealthsaudi.com/",
-      "website_status": "尚未檢查"
-    },
-    {
-      "title": "Care & Rehabilitation Expo China",
-      "country": "中國",
-      "city": "北京",
-      "event_date": "依官網最新公告",
-      "tags": [
-        "輔具",
-        "長照"
-      ],
-      "link": "https://www.crexpo.cn/en",
-      "website_status": "尚未檢查"
+      "website_status": "可連線"
     }
   ]
 }
