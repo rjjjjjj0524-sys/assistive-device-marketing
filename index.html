@@ -66,7 +66,7 @@
     .region { background: #e8f3ed; color: #285d4f; }
     .tag { background: #f0f2e7; color: #59653c; }
     .event-card h3 { margin: 14px 0 8px; font-size: 18px; line-height: 1.5; }
-    .published { margin: 0 0 15px; color: var(--muted); font-size: 13px; }
+    .event-meta { display: grid; gap: 7px; margin: 0 0 15px; color: var(--muted); font-size: 13px; }
     .tags { margin-bottom: 18px; }
     .details {
       align-self: flex-start; margin-top: auto; padding: 9px 13px; border-radius: 8px;
@@ -90,7 +90,7 @@
     <div class="wrap header-inner">
       <p class="brand">CARE/SCAPE　·　展覽公告</p>
       <h1>全球與台灣智慧照護展覽</h1>
-      <p class="intro">追蹤輔具、長照、遠距醫療與智慧醫療相關展覽及博覽會公告。</p>
+      <p class="intro">掌握台灣與全球輔具、長照及智慧醫療相關展會的官方資訊。</p>
       <div class="updated" aria-live="polite">
         系統最後自動更新時間（台灣時間 UTC+8）：
         <time id="updated" datetime="">載入中…</time>
@@ -101,7 +101,7 @@
     <section aria-label="展覽篩選">
       <div class="toolbar">
         <div>
-          <span class="filter-title">國家</span>
+          <span class="filter-title">國家（展覽數量）</span>
           <div id="country-filters" class="country-filters" role="group" aria-label="國家篩選"></div>
         </div>
         <label for="topic-filter">領域關鍵字
@@ -115,7 +115,7 @@
         </label>
       </div>
       <div class="list-heading">
-        <h2>最新公告</h2>
+        <h2>官方展覽資訊</h2>
         <span id="count" aria-live="polite">載入中…</span>
       </div>
       <div id="list" class="event-list" aria-live="polite"></div>
@@ -123,12 +123,16 @@
     </section>
   </main>
   <footer>
-    <div class="wrap">公告由 Google News RSS 自動彙整；請至原始來源確認展期及活動資訊。</div>
+    <div class="wrap">資料來自主辦單位或展覽官方網站；展期尚未確認時請以官網最新公告為準。</div>
   </footer>
   <script>
     "use strict";
     const TOPICS = ["輔具", "長照", "遠距醫療", "智慧醫療"];
-    const COUNTRIES = ["台灣", "日本", "美國", "德國", "韓國", "新加坡", "其他國家"];
+    const COUNTRIES = ["台灣", "日本", "德國", "美國", "韓國", "新加坡", "其他國家"];
+    const FLAGS = {
+      "台灣": "🇹🇼", "日本": "🇯🇵", "德國": "🇩🇪", "美國": "🇺🇸",
+      "韓國": "🇰🇷", "新加坡": "🇸🇬", "阿聯酋": "🇦🇪"
+    };
     const list = document.getElementById("list");
     const message = document.getElementById("message");
     const topicFilter = document.getElementById("topic-filter");
@@ -136,14 +140,38 @@
     let selectedCountry = "";
     let exhibitions = [];
 
+    function countryGroup(country) {
+      return COUNTRIES.includes(country) && country !== "其他國家" ? country : "其他國家";
+    }
+
+    function showDate(value) {
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "尚無更新紀錄";
+      return new Intl.DateTimeFormat("zh-TW", {
+        timeZone: "Asia/Taipei",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).format(date);
+    }
+
     function addCountryFilters() {
+      const counts = exhibitions.reduce((result, event) => {
+        const group = countryGroup(event.country);
+        result[group] = (result[group] || 0) + 1;
+        return result;
+      }, {});
       const options = [["", "全部國家"], ...COUNTRIES.map(country => [country, country])];
       options.forEach(([value, label]) => {
         const button = document.createElement("button");
         button.className = "country-filter";
         button.type = "button";
         button.dataset.country = value;
-        button.textContent = label;
+        const count = value ? counts[value] || 0 : exhibitions.length;
+        button.textContent = `${label} (${count})`;
         button.setAttribute("aria-pressed", String(value === selectedCountry));
         button.addEventListener("click", () => {
           selectedCountry = value;
@@ -156,21 +184,6 @@
       });
     }
 
-    function showDate(value) {
-      if (!value) return "發布時間未提供";
-      const date = new Date(value);
-      if (Number.isNaN(date.getTime())) return "發布時間未提供";
-      return new Intl.DateTimeFormat("zh-TW", {
-        timeZone: "Asia/Taipei",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false
-      }).format(date);
-    }
-
     function createCard(event) {
       const card = document.createElement("article");
       card.className = "event-card";
@@ -179,15 +192,17 @@
       badges.className = "badges";
       const region = document.createElement("span");
       region.className = "region";
-      region.textContent = event.region;
+      region.textContent = `${FLAGS[event.country] || "🌐"} ${event.country}・${event.city}`;
       badges.append(region);
 
       const title = document.createElement("h3");
       title.textContent = event.title;
 
-      const published = document.createElement("p");
-      published.className = "published";
-      published.textContent = `發布時間：${showDate(event.publishedAt)}`;
+      const meta = document.createElement("div");
+      meta.className = "event-meta";
+      const date = document.createElement("span");
+      date.textContent = `📅 展期：${event.event_date || "依官網最新公告"}`;
+      meta.append(date);
 
       const tags = document.createElement("div");
       tags.className = "tags";
@@ -200,22 +215,22 @@
 
       const details = document.createElement("a");
       details.className = "details";
-      details.href = event.url;
+      details.href = event.link;
       details.target = "_blank";
       details.rel = "noopener noreferrer";
-      details.textContent = "查看詳情 ↗";
-      card.append(badges, title, published, tags, details);
+      details.textContent = "前往展覽官網 ↗";
+      card.append(badges, title, meta, tags, details);
       return card;
     }
 
     function render() {
       const topic = topicFilter.value;
       const filtered = exhibitions.filter(event =>
-        (!selectedCountry || event.region === selectedCountry) &&
+        (!selectedCountry || countryGroup(event.country) === selectedCountry) &&
         (topic === "all" || event.tags.includes(topic))
       );
       list.replaceChildren(...filtered.map(createCard));
-      document.getElementById("count").textContent = `${filtered.length} 則公告`;
+      document.getElementById("count").textContent = `${filtered.length} 檔展覽`;
       message.hidden = filtered.length !== 0;
       if (filtered.length === 0) message.textContent = "目前沒有符合條件的公告，請稍後再試。";
     }
@@ -228,10 +243,14 @@
         if (!Array.isArray(data.events)) throw new Error("資料格式錯誤，找不到公告清單。");
         exhibitions = data.events.filter(event =>
           event && typeof event.title === "string" &&
-          typeof event.url === "string" && Array.isArray(event.tags) &&
-          TOPICS.some(topic => event.tags.includes(topic)) &&
-          COUNTRIES.includes(event.region)
+          typeof event.country === "string" &&
+          typeof event.city === "string" &&
+          typeof event.event_date === "string" &&
+          typeof event.link === "string" &&
+          Array.isArray(event.tags) &&
+          event.tags.some(topic => TOPICS.includes(topic))
         );
+        addCountryFilters();
 
         const updated = document.getElementById("updated");
         if (data.updatedAt) {
@@ -254,7 +273,6 @@
     }
 
     topicFilter.addEventListener("change", render);
-    addCountryFilters();
     loadData();
   </script>
 </body>
