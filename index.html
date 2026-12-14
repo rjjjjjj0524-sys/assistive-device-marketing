@@ -4,119 +4,197 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="全球與台灣智慧照護展覽、博覽會公告">
-  <meta name="theme-color" content="#123b3a">
-  <title>CARE/SCAPE｜智慧照護展覽公告</title>
+  <meta name="theme-color" content="#0f766e">
+  <title>CARE/SCAPE｜全球智慧照護展會樞紐</title>
   <style>
     :root {
       color-scheme: light;
       font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
-      color: #172f30;
-      background: #f5f7f3;
-      --ink: #172f30;
-      --green: #17635d;
-      --muted: #647576;
-      --line: #dce5df;
+      color: #152b3a;
+      background: #f2f7fa;
+      --ink: #152b3a;
+      --muted: #677b8c;
+      --line: #dce7ed;
       --paper: #fff;
+      --blue: #2563eb;
+      --amber: #d97706;
+      --violet: #7c3aed;
+      --emerald: #059669;
     }
     * { box-sizing: border-box; }
     body { margin: 0; min-width: 320px; }
     button, select { font: inherit; }
-    .wrap { width: min(1050px, calc(100% - 36px)); margin-inline: auto; }
-    header { background: #123b3a; color: white; }
-    .header-inner { padding-block: 24px 32px; }
-    .brand { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: .08em; }
-    h1 { margin: 25px 0 8px; font-size: clamp(30px, 6vw, 48px); line-height: 1.2; }
-    .intro { margin: 0; color: #d3e2dd; line-height: 1.8; }
+    body {
+      background:
+        radial-gradient(ellipse at 92% 9%, #d7efff 0, transparent 27rem),
+        radial-gradient(ellipse at 4% 44%, #dff5ee 0, transparent 24rem),
+        #f2f7fa;
+    }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+    header {
+      position: relative; overflow: hidden; color: white;
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 52%, #0284c7 100%);
+    }
+    header::before, header::after {
+      position: absolute; border: 1px solid #ffffff20; border-radius: 50%; content: "";
+      pointer-events: none;
+    }
+    header::before { width: 430px; height: 430px; right: -110px; top: -245px; }
+    header::after { width: 620px; height: 620px; right: -205px; top: -335px; }
+    .header-inner { position: relative; z-index: 1; padding-block: 24px 35px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; margin: 0; font-size: 14px; font-weight: 850; letter-spacing: .06em; }
+    .brand-mark {
+      display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid #ffffff55;
+      border-radius: 14px; background: #ffffff20; font-size: 20px;
+    }
+    .nav-note { color: #d4e9f1; font-size: 12px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(330px, .8fr); gap: 42px; align-items: center; padding-top: 40px; }
+    .eyebrow { color: #99f6e4; font-size: 11px; font-weight: 850; letter-spacing: .2em; }
+    h1 { max-width: 720px; margin: 13px 0 12px; font-size: clamp(34px, 5vw, 56px); letter-spacing: -.045em; line-height: 1.16; }
+    .intro { max-width: 650px; margin: 0; color: #dcebf0; font-size: 15px; line-height: 1.85; }
     .updated {
       display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
-      padding: 9px 13px; border: 1px solid #ffffff3d; border-radius: 999px;
-      color: #f0f8e7; font-size: 13px;
+      padding: 9px 13px; border: 1px solid #ffffff40; border-radius: 999px;
+      background: #ffffff16; color: #f0f9ff; font-size: 12px; backdrop-filter: blur(12px);
     }
-    .updated::before { width: 8px; height: 8px; border-radius: 50%; background: #b6dc75; content: ""; }
-    main { padding-block: 30px 60px; }
+    .updated::before { width: 8px; height: 8px; border-radius: 50%; background: #6ee7b7; box-shadow: 0 0 12px #6ee7b7; content: ""; }
+    .hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .hero-stat {
+      min-height: 112px; padding: 17px; border: 1px solid #ffffff32; border-radius: 18px;
+      background: #ffffff16; box-shadow: 0 12px 30px #001c3025; backdrop-filter: blur(16px);
+    }
+    .hero-stat small { color: #d3e8ec; font-size: 11px; font-weight: 750; letter-spacing: .04em; }
+    .hero-stat strong { display: block; margin-top: 11px; font-size: 31px; line-height: 1; }
+    .hero-stat span { display: block; margin-top: 7px; color: #c3dce4; font-size: 11px; }
+    main { padding-block: 28px 64px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 4px 0 17px; }
+    .section-heading h2 { margin: 5px 0 0; font-size: clamp(23px, 3vw, 30px); letter-spacing: -.03em; }
+    .section-eyebrow { color: #0f766e; font-size: 10px; font-weight: 850; letter-spacing: .17em; }
+    .result-count { padding: 8px 12px; border: 1px solid #cde4e4; border-radius: 999px; background: #e8f7f5; color: #11665f; font-size: 12px; font-weight: 800; white-space: nowrap; }
     .toolbar {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
-      padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper);
+      display: grid; grid-template-columns: minmax(225px, 1.2fr) minmax(205px, 1fr) minmax(190px, .9fr);
+      gap: 13px; margin-bottom: 22px; padding: 17px; border: 1px solid #dce7ed;
+      border-radius: 19px; background: #ffffffd9; box-shadow: 0 12px 32px #1c40520a;
+      backdrop-filter: blur(12px);
     }
-    .country-filters { display: flex; flex-wrap: wrap; gap: 8px; }
-    .country-filter {
-      padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px;
-      background: white; color: var(--ink); cursor: pointer; font-size: 13px;
-    }
-    .filter-title { display: block; margin-bottom: 7px; color: var(--muted); font-size: 13px; font-weight: 700; }
-    .country-filter:hover { border-color: var(--green); }
-    .country-filter[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: white; }
-    label { display: grid; gap: 7px; color: var(--muted); font-size: 13px; font-weight: 700; }
+    label { display: grid; min-width: 0; gap: 7px; color: #526a79; font-size: 12px; font-weight: 800; }
     select {
-      width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 9px;
-      background: #fff; color: var(--ink);
+      width: 100%; min-height: 45px; padding: 10px 12px; border: 1px solid #d6e2e8;
+      border-radius: 11px; background: #fff; color: var(--ink); font-size: 13px;
+      box-shadow: 0 3px 8px #18394a08;
     }
-    select:focus-visible, a:focus-visible { outline: 3px solid #8cc9bd; outline-offset: 2px; }
-    .list-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 28px 0 14px; }
-    h2 { margin: 0; font-size: 22px; }
-    #count { color: var(--muted); font-size: 13px; }
-    .event-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    input {
+      width: 100%; min-height: 45px; padding: 10px 12px; border: 1px solid #d6e2e8;
+      border-radius: 11px; background: #fff; color: var(--ink); font: inherit; font-size: 13px;
+    }
+    select:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #67e8d1; outline-offset: 2px; }
+    .event-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .event-card {
-      display: flex; flex-direction: column; min-height: 210px; padding: 19px;
-      border: 1px solid var(--line); border-radius: 14px; background: var(--paper);
-      box-shadow: 0 4px 16px #163c3410;
+      --accent: var(--emerald);
+      position: relative; display: flex; overflow: hidden; flex-direction: column; min-height: 300px;
+      padding: 20px; border: 1px solid #dce7ed; border-radius: 19px; background: #fff;
+      box-shadow: 0 8px 24px #153d510b; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
     }
-    .badges, .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-    .region, .tag { padding: 5px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-    .region { background: #e8f3ed; color: #285d4f; }
-    .tag { background: #f0f2e7; color: #59653c; }
-    .event-card h3 { margin: 14px 0 8px; font-size: 18px; line-height: 1.5; }
-    .event-meta { display: grid; gap: 7px; margin: 0 0 15px; color: var(--muted); font-size: 13px; }
-    .tags { margin-bottom: 18px; }
+    .event-card::before { position: absolute; inset: 0 0 auto; height: 5px; background: var(--accent); content: ""; }
+    .event-card[data-topic="輔具"] { --accent: var(--blue); }
+    .event-card[data-topic="長照"] { --accent: var(--amber); }
+    .event-card[data-topic="遠距醫療"] { --accent: var(--violet); }
+    .event-card[data-topic="智慧醫療"] { --accent: var(--emerald); }
+    .event-card:hover { transform: translateY(-5px); border-color: #bed6e2; box-shadow: 0 20px 38px #123e551b, 0 0 0 1px #ffffff; }
+    .card-topline { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 4px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { padding: 5px 9px; border: 1px solid transparent; border-radius: 999px; font-size: 10px; font-weight: 850; }
+    .tag[data-topic="輔具"] { border-color: #bfdbfe; background: #eff6ff; color: #1d4ed8; }
+    .tag[data-topic="長照"] { border-color: #fed7aa; background: #fff7ed; color: #b45309; }
+    .tag[data-topic="遠距醫療"] { border-color: #ddd6fe; background: #f5f3ff; color: #6d28d9; }
+    .tag[data-topic="智慧醫療"] { border-color: #a7f3d0; background: #ecfdf5; color: #047857; }
+    .site-status { color: #608077; font-size: 10px; font-weight: 750; white-space: nowrap; }
+    .site-status.offline { color: #b45309; }
+    .country-badge { align-self: flex-start; margin-top: 19px; padding: 6px 10px; border-radius: 8px; background: #eff6f8; color: #315564; font-size: 11px; font-weight: 850; }
+    .event-card h3 { min-height: 53px; margin: 11px 0 14px; font-size: 17px; letter-spacing: -.015em; line-height: 1.55; }
+    .event-meta { display: grid; gap: 9px; margin: 0 0 16px; color: #587080; font-size: 12px; line-height: 1.55; }
+    .event-meta span { display: flex; gap: 8px; align-items: flex-start; }
+    .event-meta strong { color: #2f4d5e; }
+    .tags { min-height: 27px; margin-top: auto; margin-bottom: 16px; }
     .details {
-      align-self: flex-start; margin-top: auto; padding: 9px 13px; border-radius: 8px;
-      background: var(--green); color: white; font-size: 13px; font-weight: 700;
-      text-decoration: none;
+      display: flex; min-height: 43px; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 14px; border-radius: 11px;
+      background: linear-gradient(105deg, #0f766e, #0284c7); color: white;
+      font-size: 12px; font-weight: 850; text-decoration: none;
+      box-shadow: 0 7px 15px #0284c729; transition: filter .2s ease, transform .2s ease;
     }
-    .details:hover { background: #104c47; }
+    .details:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .message { padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: white; color: var(--muted); line-height: 1.7; }
-    footer { padding-block: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-    @media (max-width: 640px) {
-      .wrap { width: min(100% - 24px, 1050px); }
-      .header-inner { padding-block: 20px 25px; }
-      .toolbar, .event-list { grid-template-columns: 1fr; }
-      .toolbar { padding: 14px; }
-      .event-card { min-height: 0; }
+    footer { padding-block: 19px; border-top: 1px solid #dce7ed; background: #ffffffa8; color: var(--muted); font-size: 11px; }
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 25px; }
+      .hero-stats { max-width: 650px; }
+      .event-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 26px, 1180px); }
+      .header-inner { padding-block: 18px 26px; }
+      .hero-grid { padding-top: 32px; }
+      .toolbar { grid-template-columns: 1fr; }
+      .event-list { grid-template-columns: 1fr; }
+      .event-card { min-height: 270px; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .nav-note { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap header-inner">
-      <p class="brand">CARE/SCAPE　·　展覽公告</p>
-      <h1>全球與台灣智慧照護展覽</h1>
-      <p class="intro">掌握台灣與全球輔具、長照及智慧醫療相關展會的官方資訊。</p>
-      <div class="updated" aria-live="polite">
-        系統最後自動更新時間（台灣時間 UTC+8）：
-        <time id="updated" datetime="">載入中…</time>
+      <div class="topbar">
+        <p class="brand"><span class="brand-mark" aria-hidden="true">✚</span> CARE/SCAPE <span>MEDTECH & CARE</span></p>
+        <span class="nav-note">OFFICIAL EXHIBITION INTELLIGENCE</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">GLOBAL CARE · ACCESS · INNOVATION</div>
+          <h1>探索照護科技，<br>連結全球展會。</h1>
+          <p class="intro">台灣與全球輔具、長照、遠距醫療及智慧醫療展覽官方資訊，一站掌握展期與主辦單位公告。</p>
+          <div class="updated" aria-live="polite">
+            系統最後自動更新（台灣時間 UTC+8）<span aria-hidden="true">·</span>
+            <time id="updated" datetime="">載入中…</time>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="展覽資料概覽">
+          <article class="hero-stat"><small>CURATED EXHIBITIONS</small><strong id="stat-total">—</strong><span>官方展覽資料</span></article>
+          <article class="hero-stat"><small>COUNTRIES & REGIONS</small><strong id="stat-countries">—</strong><span>涵蓋國家與地區</span></article>
+          <article class="hero-stat"><small>DATES CONFIRMED</small><strong id="stat-dated">—</strong><span>官網已公布展期</span></article>
+          <article class="hero-stat"><small>COMING UP · 90 DAYS</small><strong id="stat-upcoming">—</strong><span>未來 90 天展會</span></article>
+        </div>
       </div>
     </div>
   </header>
   <main class="wrap">
     <section aria-label="展覽篩選">
+      <div class="section-heading">
+        <div><span class="section-eyebrow">EXHIBITION DIRECTORY</span><h2>全球官方展會指南</h2></div>
+        <span id="count" class="result-count" aria-live="polite">載入中…</span>
+      </div>
       <div class="toolbar">
-        <div>
-          <span class="filter-title">國家（展覽數量）</span>
-          <div id="country-filters" class="country-filters" role="group" aria-label="國家篩選"></div>
-        </div>
-        <label for="topic-filter">領域關鍵字
+        <label for="search-filter">搜尋展會
+          <input id="search-filter" type="search" placeholder="展覽名稱、城市或領域">
+        </label>
+        <label for="country-filter">國家／地區
+          <select id="country-filter"><option value="">🌍 全部國家</option></select>
+        </label>
+        <label for="topic-filter">領域分類
           <select id="topic-filter">
-            <option value="all">全部領域</option>
+            <option value="all">🏷️ 全部領域</option>
             <option value="輔具">輔具</option>
             <option value="長照">長照</option>
             <option value="遠距醫療">遠距醫療</option>
             <option value="智慧醫療">智慧醫療</option>
           </select>
         </label>
-      </div>
-      <div class="list-heading">
-        <h2>官方展覽資訊</h2>
-        <span id="count" aria-live="polite">載入中…</span>
       </div>
       <div id="list" class="event-list" aria-live="polite"></div>
       <p id="message" class="message" role="status" hidden></p>
@@ -128,21 +206,25 @@
   <script>
     "use strict";
     const TOPICS = ["輔具", "長照", "遠距醫療", "智慧醫療"];
-    const COUNTRIES = ["台灣", "日本", "德國", "美國", "韓國", "新加坡", "其他國家"];
+    const COUNTRY_ORDER = [
+      "台灣", "日本", "德國", "美國", "韓國", "新加坡", "阿聯酋 (杜拜)",
+      "英國", "荷蘭", "瑞士", "法國", "愛爾蘭", "奧地利", "比利時",
+      "泰國", "印度", "澳洲", "加拿大", "巴西", "沙烏地阿拉伯", "中國", "其他國家"
+    ];
     const FLAGS = {
       "台灣": "🇹🇼", "日本": "🇯🇵", "德國": "🇩🇪", "美國": "🇺🇸",
-      "韓國": "🇰🇷", "新加坡": "🇸🇬", "阿聯酋": "🇦🇪"
+      "韓國": "🇰🇷", "新加坡": "🇸🇬", "阿聯酋 (杜拜)": "🇦🇪",
+      "英國": "🇬🇧", "荷蘭": "🇳🇱", "瑞士": "🇨🇭", "法國": "🇫🇷",
+      "愛爾蘭": "🇮🇪", "奧地利": "🇦🇹", "比利時": "🇧🇪", "泰國": "🇹🇭",
+      "印度": "🇮🇳", "澳洲": "🇦🇺", "加拿大": "🇨🇦", "巴西": "🇧🇷",
+      "沙烏地阿拉伯": "🇸🇦", "中國": "🇨🇳"
     };
     const list = document.getElementById("list");
     const message = document.getElementById("message");
+    const searchFilter = document.getElementById("search-filter");
+    const countryFilter = document.getElementById("country-filter");
     const topicFilter = document.getElementById("topic-filter");
-    const countryFilters = document.getElementById("country-filters");
-    let selectedCountry = "";
     let exhibitions = [];
-
-    function countryGroup(country) {
-      return COUNTRIES.includes(country) && country !== "其他國家" ? country : "其他國家";
-    }
 
     function showDate(value) {
       const date = new Date(value);
@@ -158,42 +240,76 @@
       }).format(date);
     }
 
-    function addCountryFilters() {
-      const counts = exhibitions.reduce((result, event) => {
-        const group = countryGroup(event.country);
-        result[group] = (result[group] || 0) + 1;
-        return result;
-      }, {});
-      const options = [["", "全部國家"], ...COUNTRIES.map(country => [country, country])];
-      options.forEach(([value, label]) => {
-        const button = document.createElement("button");
-        button.className = "country-filter";
-        button.type = "button";
-        button.dataset.country = value;
-        const count = value ? counts[value] || 0 : exhibitions.length;
-        button.textContent = `${label} (${count})`;
-        button.setAttribute("aria-pressed", String(value === selectedCountry));
-        button.addEventListener("click", () => {
-          selectedCountry = value;
-          countryFilters.querySelectorAll("button").forEach(option => {
-            option.setAttribute("aria-pressed", String(option.dataset.country === selectedCountry));
-          });
-          render();
-        });
-        countryFilters.append(button);
+    function countryLabel(country) {
+      return `${FLAGS[country] || "🌐"} ${country}`;
+    }
+
+    function addCountryOptions() {
+      const counts = new Map();
+      exhibitions.forEach(event => counts.set(event.country, (counts.get(event.country) || 0) + 1));
+      const extras = [...counts.keys()].filter(country => !COUNTRY_ORDER.includes(country))
+        .sort((left, right) => left.localeCompare(right, "zh-Hant"));
+      const countries = [
+        ...COUNTRY_ORDER.filter(country => counts.has(country) && country !== "其他國家"),
+        ...extras,
+        "其他國家"
+      ];
+      const allOption = document.createElement("option");
+      allOption.value = "";
+      allOption.textContent = `🌍 全部國家 (${exhibitions.length})`;
+      const options = [allOption];
+      countries.forEach(country => {
+        const option = document.createElement("option");
+        option.value = country;
+        option.textContent = `${countryLabel(country)} (${counts.get(country) || 0})`;
+        options.push(option);
       });
+      countryFilter.replaceChildren(...options);
+    }
+
+    function updateStats() {
+      const distinctCountries = new Set(exhibitions.map(event => event.country));
+      const today = new Date();
+      const endOfWindow = new Date(today);
+      endOfWindow.setDate(endOfWindow.getDate() + 90);
+      const datedEvents = exhibitions.filter(event => /^\d{4}-\d{2}-\d{2}/.test(event.event_date));
+      const upcoming = datedEvents.filter(event => {
+        const startDate = new Date(`${event.event_date.slice(0, 10)}T00:00:00`);
+        return startDate >= today && startDate <= endOfWindow;
+      });
+      document.getElementById("stat-total").textContent = exhibitions.length;
+      document.getElementById("stat-countries").textContent = distinctCountries.size;
+      document.getElementById("stat-dated").textContent = datedEvents.length;
+      document.getElementById("stat-upcoming").textContent = upcoming.length;
     }
 
     function createCard(event) {
       const card = document.createElement("article");
       card.className = "event-card";
+      card.dataset.topic = event.tags.find(topic => TOPICS.includes(topic)) || "智慧醫療";
 
+      const topLine = document.createElement("div");
+      topLine.className = "card-topline";
+      const tags = document.createElement("div");
+      tags.className = "tags";
+      event.tags.forEach(topic => {
+        if (!TOPICS.includes(topic)) return;
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.dataset.topic = topic;
+        tag.textContent = topic;
+        tags.append(tag);
+      });
+      const status = document.createElement("span");
+      status.className = "site-status" + (event.website_status === "可連線" ? "" : " offline");
+      status.textContent = event.website_status || "官方網站";
+      topLine.append(tags, status);
       const badges = document.createElement("div");
       badges.className = "badges";
-      const region = document.createElement("span");
-      region.className = "region";
-      region.textContent = `${FLAGS[event.country] || "🌐"} ${event.country}・${event.city}`;
-      badges.append(region);
+      const country = document.createElement("span");
+      country.className = "country-badge";
+      country.textContent = `${countryLabel(event.country)} · ${event.city}`;
+      badges.append(country);
 
       const title = document.createElement("h3");
       title.textContent = event.title;
@@ -201,17 +317,12 @@
       const meta = document.createElement("div");
       meta.className = "event-meta";
       const date = document.createElement("span");
-      date.textContent = `📅 展期：${event.event_date || "依官網最新公告"}`;
-      meta.append(date);
-
-      const tags = document.createElement("div");
-      tags.className = "tags";
-      event.tags.forEach(topic => {
-        const tag = document.createElement("span");
-        tag.className = "tag";
-        tag.textContent = `#${topic}`;
-        tags.append(tag);
-      });
+      date.innerHTML = "<span aria-hidden=\"true\">📅</span><span><strong>展覽日期</strong><br></span>";
+      date.lastChild.append(document.createTextNode(event.event_date || "依官網最新公告"));
+      const place = document.createElement("span");
+      place.innerHTML = "<span aria-hidden=\"true\">📍</span><span><strong>展覽地點</strong><br></span>";
+      place.lastChild.append(document.createTextNode(`${event.city}・${event.country}`));
+      meta.append(date, place);
 
       const details = document.createElement("a");
       details.className = "details";
@@ -219,15 +330,18 @@
       details.target = "_blank";
       details.rel = "noopener noreferrer";
       details.textContent = "前往展覽官網 ↗";
-      card.append(badges, title, meta, tags, details);
+      card.append(topLine, badges, title, meta, details);
       return card;
     }
 
     function render() {
       const topic = topicFilter.value;
+      const country = countryFilter.value;
+      const query = searchFilter.value.trim().toLocaleLowerCase();
       const filtered = exhibitions.filter(event =>
-        (!selectedCountry || countryGroup(event.country) === selectedCountry) &&
-        (topic === "all" || event.tags.includes(topic))
+        (!country || event.country === country) &&
+        (topic === "all" || event.tags.includes(topic)) &&
+        (!query || `${event.title} ${event.country} ${event.city} ${event.tags.join(" ")}`.toLocaleLowerCase().includes(query))
       );
       list.replaceChildren(...filtered.map(createCard));
       document.getElementById("count").textContent = `${filtered.length} 檔展覽`;
@@ -250,7 +364,8 @@
           Array.isArray(event.tags) &&
           event.tags.some(topic => TOPICS.includes(topic))
         );
-        addCountryFilters();
+        addCountryOptions();
+        updateStats();
 
         const updated = document.getElementById("updated");
         if (data.updatedAt) {
@@ -272,6 +387,8 @@
       }
     }
 
+    searchFilter.addEventListener("input", render);
+    countryFilter.addEventListener("change", render);
     topicFilter.addEventListener("change", render);
     loadData();
   </script>

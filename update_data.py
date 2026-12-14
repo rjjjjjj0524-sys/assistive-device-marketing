@@ -4,6 +4,7 @@
 import json
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -143,13 +144,147 @@ OFFICIAL_EXHIBITIONS = (
     },
     {
         "title": "杜拜阿拉伯國際醫療設備展 Arab Health",
-        "country": "阿聯酋",
+        "country": "阿聯酋 (杜拜)",
         "city": "杜拜",
         "event_date": UNKNOWN_DATE,
         "tags": ["智慧醫療", "遠距醫療"],
         "link": "https://arabhealthonline.com/",
     },
+    {
+        "title": "Naidex 英國國際輔具與無障礙展",
+        "country": "英國",
+        "city": "伯明罕",
+        "event_date": UNKNOWN_DATE,
+        "tags": ["輔具", "長照"],
+        "link": "https://www.naidex.co.uk/",
+    },
+    {
+        "title": "Digital Healthcare Show",
+        "country": "英國",
+        "city": "倫敦",
+        "event_date": UNKNOWN_DATE,
+        "tags": ["遠距醫療", "智慧醫療"],
+        "link": "https://digitalhealthcareshow.com/",
+    },
+    {
+        "title": "HLTH Europe",
+        "country": "荷蘭",
+        "city": "阿姆斯特丹",
+        "event_date": UNKNOWN_DATE,
+        "tags": ["遠距醫療", "智慧醫療"],
+        "link": "https://europe.hlth.com/",
+    },
+    {
+        "title": "Zorg & ICT 荷蘭醫療照護展",
+        "country": "荷蘭",
+        "city": "烏特勒支",
+        "event_date": UNKNOWN_DATE,
+        "tags": ["遠距醫療", "智慧醫療"],
+        "link": "https://www.zorg-en-ict.nl/",
+    },
+    {
+        "title": "Swiss Medtech Expo",
+        "country": "瑞士",
+        "city": "琉森",
+        "event_date": UNKNOWN_DATE,
+        "tags": ["輔具", "智慧醫療"],
+        "link": "https://www.medtech-expo.ch/",
+    },
+    {
+        "title": "SantExpo 法國國際醫療照護展",
+        "country": "法國",
+        "city": "巴黎",
+        "event_date": UNKNOWN_DATE,
+        "tags": ["長照", "智慧醫療"],
+        "link": "https://www.santexpo.com/",
+    },
+    {
+        "title": "Global Expo on Health, Social Care & Assistive Technology",
+        "country": "愛爾蘭",
+        "city": "依官網公告",
+        "event_date": UNKNOWN_DATE,
+        "tags": ["輔具", "長照"],
+        "link": "https://globalhealthexpo2027.org/",
+    },
+    {
+        "title": "Zero Project Conference",
+        "country": "奧地利",
+        "city": "維也納",
+        "event_date": UNKNOWN_DATE,
+        "tags": ["輔具", "長照"],
+        "link": "https://zeroproject.org/",
+    },
+    {
+        "title": "AAATE 歐洲輔具技術年會",
+        "country": "比利時",
+        "city": "依官網公告",
+        "event_date": UNKNOWN_DATE,
+        "tags": ["輔具"],
+        "link": "https://aaate.net/",
+    },
+    {
+        "title": "Medical Fair Thailand",
+        "country": "泰國",
+        "city": "曼谷",
+        "event_date": UNKNOWN_DATE,
+        "tags": ["輔具", "智慧醫療"],
+        "link": "https://www.medicalfair-thailand.com/",
+    },
+    {
+        "title": "Medical Fair India",
+        "country": "印度",
+        "city": "孟買",
+        "event_date": UNKNOWN_DATE,
+        "tags": ["輔具", "智慧醫療"],
+        "link": "https://www.medicalfair-india.com/",
+    },
+    {
+        "title": "ATSA Independent Living Expo",
+        "country": "澳洲",
+        "city": "依官網公告",
+        "event_date": UNKNOWN_DATE,
+        "tags": ["輔具", "長照"],
+        "link": "https://www.atsa.org.au/",
+    },
+    {
+        "title": "Canadian Disability Tech Summit",
+        "country": "加拿大",
+        "city": "依官網公告",
+        "event_date": UNKNOWN_DATE,
+        "tags": ["輔具", "智慧醫療"],
+        "link": "https://disabilitytechsummit.ca/",
+    },
+    {
+        "title": "Hospitalar 巴西國際醫療與復健展",
+        "country": "巴西",
+        "city": "聖保羅",
+        "event_date": UNKNOWN_DATE,
+        "tags": ["輔具", "智慧醫療"],
+        "link": "https://www.hospitalar.com/",
+    },
+    {
+        "title": "Global Health Exhibition Saudi Arabia",
+        "country": "沙烏地阿拉伯",
+        "city": "利雅德",
+        "event_date": UNKNOWN_DATE,
+        "tags": ["智慧醫療", "遠距醫療"],
+        "link": "https://www.globalhealthsaudi.com/",
+    },
+    {
+        "title": "Care & Rehabilitation Expo China",
+        "country": "中國",
+        "city": "北京",
+        "event_date": UNKNOWN_DATE,
+        "tags": ["輔具", "長照"],
+        "link": "https://www.crexpo.cn/en",
+    },
 )
+
+SOURCE_BATCHES = {
+    "歐洲": ("英國", "荷蘭", "瑞士", "法國", "愛爾蘭", "奧地利", "比利時", "德國"),
+    "東南亞與紐澳": ("泰國", "印度", "澳洲", "新加坡", "韓國", "日本", "台灣", "中國"),
+    "美洲與中東": ("加拿大", "巴西", "美國", "沙烏地阿拉伯", "阿聯酋 (杜拜)"),
+}
 
 
 class OfficialPageParser(HTMLParser):
@@ -258,13 +393,64 @@ COUNTRY_NAMES = {
     "kr": "韓國",
     "singapore": "新加坡",
     "sg": "新加坡",
-    "united arab emirates": "阿聯酋",
-    "uae": "阿聯酋",
-    "ae": "阿聯酋",
+    "united arab emirates": "阿聯酋 (杜拜)",
+    "uae": "阿聯酋 (杜拜)",
+    "ae": "阿聯酋 (杜拜)",
     "tw": "台灣",
     "jp": "日本",
     "de": "德國",
+    "united kingdom": "英國",
+    "uk": "英國",
+    "great britain": "英國",
+    "netherlands": "荷蘭",
+    "switzerland": "瑞士",
+    "france": "法國",
+    "ireland": "愛爾蘭",
+    "austria": "奧地利",
+    "belgium": "比利時",
+    "thailand": "泰國",
+    "india": "印度",
+    "australia": "澳洲",
+    "canada": "加拿大",
+    "brazil": "巴西",
+    "saudi arabia": "沙烏地阿拉伯",
+    "china": "中國",
 }
+
+COUNTRY_KEYWORDS = (
+    ("阿聯酋 (杜拜)", (
+        "Dubai", "杜拜", "UAE", "阿聯酋", "United Arab Emirates", "Arab Health",
+        "WHX Dubai",
+    )),
+    ("台灣", ("Taiwan", "台灣", "臺灣", "Taipei", "台北")),
+    ("日本", ("Japan", "日本", "Tokyo", "東京", "Osaka", "大阪")),
+    ("德國", ("Germany", "German", "德國", "Düsseldorf", "Dusseldorf", "杜塞道夫", "MEDICA")),
+    ("美國", ("United States", "USA", "America", "美國", "Las Vegas", "CES")),
+    ("韓國", ("South Korea", "Korea", "韓國", "首爾", "Seoul", "KIMES")),
+    ("新加坡", ("Singapore", "新加坡")),
+    ("英國", ("United Kingdom", "Great Britain", "英國", "London", "Naidex")),
+    ("荷蘭", ("Netherlands", "荷蘭", "Amsterdam", "Utrecht")),
+    ("瑞士", ("Switzerland", "瑞士", "Zurich", "Lucerne")),
+    ("法國", ("France", "法國", "Paris", "SantExpo")),
+    ("愛爾蘭", ("Ireland", "愛爾蘭", "Dublin")),
+    ("奧地利", ("Austria", "奧地利", "Vienna")),
+    ("比利時", ("Belgium", "比利時", "Brussels")),
+    ("泰國", ("Thailand", "泰國", "Bangkok")),
+    ("印度", ("India", "印度", "Mumbai")),
+    ("澳洲", ("Australia", "澳洲", "Sydney", "Melbourne")),
+    ("加拿大", ("Canada", "加拿大", "Toronto")),
+    ("巴西", ("Brazil", "巴西", "São Paulo", "Sao Paulo")),
+    ("沙烏地阿拉伯", ("Saudi Arabia", "沙烏地阿拉伯", "Riyadh")),
+    ("中國", ("China", "中國", "Beijing", "北京")),
+)
+
+
+def detect_country(text, default_country):
+    normalized_text = str(text or "").casefold()
+    for country, keywords in COUNTRY_KEYWORDS:
+        if any(keyword.casefold() in normalized_text for keyword in keywords):
+            return country
+    return default_country or "其他國家"
 
 
 def structured_location(parser):
@@ -282,6 +468,10 @@ def structured_location(parser):
             if isinstance(country, dict):
                 country = country.get("name")
             normalized_country = COUNTRY_NAMES.get(str(country or "").casefold())
+            if normalized_country == "阿聯酋 (杜拜)" or str(city or "").casefold() in {
+                "dubai", "دبي"
+            }:
+                normalized_country = "阿聯酋 (杜拜)"
             if city or normalized_country:
                 return normalized_country, city
     return None, None
@@ -302,6 +492,26 @@ def event_date_from_metadata(parser):
 
 
 def event_date_from_text(text):
+    east_asian_range = re.compile(
+        r"(?P<year>20\d{2})年\s*(?P<month>\d{1,2})月\s*(?P<day>\d{1,2})日\s*"
+        r"(?:[～〜~\-–—]|から|至|到)\s*"
+        r"(?:(?P<endyear>20\d{2})年\s*)?"
+        r"(?:(?P<endmonth>\d{1,2})月\s*)?(?P<endday>\d{1,2})日"
+    )
+    match = east_asian_range.search(text)
+    if match:
+        groups = match.groupdict()
+        year = int(groups["endyear"] or groups["year"])
+        month = int(groups["endmonth"] or groups["month"])
+        try:
+            start = date(int(groups["year"]), int(groups["month"]), int(groups["day"]))
+            end = date(year, month, int(groups["endday"]))
+        except ValueError:
+            pass
+        else:
+            if end >= start:
+                return start, end
+
     patterns = (
         re.compile(
             r"(?P<start>20\d{2}-\d{2}-\d{2})\s*(?:to|through|[-–—~])\s*"
@@ -403,15 +613,20 @@ def fetch_official_page(event):
     matched = matching_topics(f"{event['title']} {official_topic_text(parser)}")
     event_date = event_page_date(parser)
     country, city = structured_location(parser)
+    country = country or detect_country(
+        f"{event['title']} {event['city']} {event['link']}",
+        event["country"],
+    )
 
     # Keep the curated official name and source URL; use the official site's
     # content to confirm topics and refresh dates, never news/search results.
     return {
         **event,
-        "country": country or event["country"],
+        "country": country,
         "city": city or event["city"],
         "event_date": event_date,
         "tags": matched or event["tags"],
+        "website_status": "可連線",
     }
 
 
@@ -420,11 +635,37 @@ def refresh_event(event):
         return fetch_official_page(event)
     except (HTTPError, URLError, TimeoutError, OSError, UnicodeError) as error:
         print(f"官網暫時無法更新：{event['title']} — {error}", file=sys.stderr)
-        return dict(event)
+        return {**event, "website_status": "暫時無法確認"}
+
+
+def refresh_batch(events):
+    with ThreadPoolExecutor(max_workers=6) as executor:
+        return list(executor.map(refresh_event, events))
+
+
+def batched_exhibitions():
+    known_countries = {country for countries in SOURCE_BATCHES.values() for country in countries}
+    for batch_name, countries in SOURCE_BATCHES.items():
+        country_set = set(countries)
+        events = [
+            event for event in OFFICIAL_EXHIBITIONS
+            if event["country"] in country_set
+        ]
+        if events:
+            print(f"檢查{batch_name}官方網站：{len(events)} 個")
+            yield from refresh_batch(events)
+
+    unbatched = [
+        event for event in OFFICIAL_EXHIBITIONS
+        if event["country"] not in known_countries
+    ]
+    if unbatched:
+        print(f"檢查其他國家官方網站：{len(unbatched)} 個")
+        yield from refresh_batch(unbatched)
 
 
 def main():
-    events = [refresh_event(event) for event in OFFICIAL_EXHIBITIONS]
+    events = list(batched_exhibitions())
     payload = {
         "updatedAt": datetime.now(TAIPEI).isoformat(timespec="seconds"),
         "events": events,
