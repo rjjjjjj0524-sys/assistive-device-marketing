@@ -34,6 +34,7 @@ class OfficialExhibitionTests(unittest.TestCase):
 
     def test_initial_json_matches_the_curated_official_directory(self):
         payload = json.loads(update_data.DATA_FILE.read_text(encoding="utf-8"))
+        self.assertIsNone(payload["updatedAt"])
         self.assertEqual(len(payload["events"]), len(update_data.OFFICIAL_EXHIBITIONS))
         for saved, curated in zip(payload["events"], update_data.OFFICIAL_EXHIBITIONS):
             for key, value in curated.items():
