@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T11:57:00+08:00",
+  "updatedAt": "2026-12-22T04:48:15+08:00",
   "events": [
     {
       "title": "杜塞道夫國際輔具與復健展 REHACARE",
@@ -195,10 +195,11 @@
       "city": "東京",
       "event_date": "依官網最新公告",
       "tags": [
-        "長照"
+        "長照",
+        "輔具"
       ],
       "link": "https://caretex.jp/",
-      "website_status": "可連線"
+      "website_status": "暫時無法確認"
     },
     {
       "title": "日本醫療展 Medical Japan",
