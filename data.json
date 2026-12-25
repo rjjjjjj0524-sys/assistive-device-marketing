@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T02:19:10+08:00",
+  "updatedAt": "2026-12-25T12:39:01+08:00",
   "events": [
     {
       "title": "杜塞道夫國際輔具與復健展 REHACARE",
@@ -27,8 +27,8 @@
     {
       "title": "Naidex 英國國際輔具與無障礙展",
       "country": "英國",
-      "city": "伯明罕",
-      "event_date": "依官網最新公告",
+      "city": "Marston Green",
+      "event_date": "2027-03-23 ~ 2027-03-24",
       "tags": [
         "輔具"
       ],
@@ -99,7 +99,7 @@
       "title": "Global Expo on Health, Social Care & Assistive Technology",
       "country": "愛爾蘭",
       "city": "依官網公告",
-      "event_date": "依官網最新公告",
+      "event_date": "2027-02-24 ~ 2027-02-25",
       "tags": [
         "輔具"
       ],
@@ -263,25 +263,24 @@
       "title": "ATSA Independent Living Expo",
       "country": "澳洲",
       "city": "依官網公告",
-      "event_date": "依官網最新公告",
+      "event_date": "2027-05-19 ~ 2027-05-20",
       "tags": [
         "輔具",
         "長照"
       ],
       "link": "https://www.atsa.org.au/",
-      "website_status": "暫時無法確認"
+      "website_status": "可連線"
     },
     {
       "title": "Care & Rehabilitation Expo China",
       "country": "中國",
       "city": "北京",
-      "event_date": "依官網最新公告",
+      "event_date": "2027-09-02 ~ 2027-09-04",
       "tags": [
-        "輔具",
-        "長照"
+        "輔具"
       ],
       "link": "https://www.crexpo.cn/en",
-      "website_status": "暫時無法確認"
+      "website_status": "可連線"
     },
     {
       "title": "HIMSS 全球健康與醫療資訊大會",
